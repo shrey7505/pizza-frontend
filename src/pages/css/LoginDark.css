@@ -1,0 +1,354 @@
+/* Login Page Dark Theme Styles */
+.login-container-dark {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Circles - Dark Theme */
+.login-bg-circle-1-dark {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: pulseDark 3s ease-in-out infinite;
+}
+
+.login-bg-circle-2-dark {
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: pulseDark 3s ease-in-out infinite 1.5s;
+}
+
+/* Login Card - Dark Theme */
+.login-card-dark {
+  max-width: 448px;
+  width: 100%;
+  background: rgba(30, 30, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo Section - Dark Theme */
+.login-logo-container-dark {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  padding: 1rem;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4);
+}
+
+.login-logo-dark svg {
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+.login-title-dark {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+.login-subtitle-dark {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+/* Error Alert - Dark Theme */
+.login-error-dark {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid #ef4444;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.login-error-text-dark {
+  color: #f87171;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Form Styles - Dark Theme */
+.login-form-group-dark {
+  margin-bottom: 1.25rem;
+}
+
+.login-label-dark {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d1d5db;
+  margin-bottom: 0.5rem;
+}
+
+.login-input-wrapper-dark {
+  position: relative;
+}
+
+.login-input-icon-dark {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+}
+
+.login-input-dark {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+.login-input-dark:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.login-input-dark::placeholder {
+  color: #6b7280;
+}
+
+.login-password-toggle-dark {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-password-toggle-dark svg {
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.login-password-toggle-dark:hover svg {
+  color: #9ca3af;
+}
+
+/* Forgot Password - Dark Theme */
+.login-forgot-dark {
+  text-align: right;
+  margin-bottom: 1.5rem;
+}
+
+.login-forgot-btn-dark {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.login-forgot-btn-dark:hover {
+  color: #f87171;
+}
+
+/* Submit Button - Dark Theme */
+.login-submit-btn-dark {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-submit-btn-dark:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.login-submit-btn-dark:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Divider - Dark Theme */
+.login-divider-dark {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.login-divider-line-dark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.login-divider-border-dark {
+  width: 100%;
+  border-top: 1px solid #374151;
+}
+
+.login-divider-text-dark {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+.login-divider-span-dark {
+  background: rgba(30, 30, 46, 0.95);
+  padding: 0 0.5rem;
+  color: #9ca3af;
+}
+
+/* Sign Up Link - Dark Theme */
+.login-signup-link-dark {
+  text-align: center;
+}
+
+.login-link-dark {
+  color: #ef4444;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.login-link-dark:hover {
+  color: #f87171;
+}
+
+/* Footer - Dark Theme */
+.login-footer-dark {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.login-footer-text-dark {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Spinner Animation - Dark Theme */
+.login-spinner-dark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spinDark 0.6s linear infinite;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Animations - Dark Theme */
+@keyframes pulseDark {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.25;
+  }
+}
+
+@keyframes spinDark {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design - Dark Theme */
+@media (max-width: 640px) {
+  .login-card-dark {
+    padding: 1.5rem;
+  }
+  
+  .login-title-dark {
+    font-size: 1.5rem;
+  }
+  
+  .login-logo-dark {
+    padding: 0.75rem;
+  }
+  
+  .login-logo-dark svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card-dark {
+    padding: 1.25rem;
+  }
+  
+  .login-title-dark {
+    font-size: 1.25rem;
+  }
+  
+  .login-input-dark {
+    padding: 10px 10px 10px 38px;
+    font-size: 0.875rem;
+  }
+  
+  .login-submit-btn-dark {
+    padding: 10px;
+    font-size: 0.875rem;
+  }
+}

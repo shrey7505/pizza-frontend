@@ -1,0 +1,419 @@
+/* =============================================
+   AdminSettings.css
+   Uses global CSS variables from index.css
+   Mobile-first, section layout, no scrollbars
+   Place at: src/pages/css/AdminSettings.css
+   ============================================= */
+
+/* ── Wrapper ────────────────────────────────────── */
+.as-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg,
+      var(--bg-gradient-start),
+      var(--bg-gradient-mid),
+      var(--bg-gradient-end));
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.as-container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  padding: 1.75rem 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--card-border);
+}
+
+/* ── Loading ────────────────────────────────────── */
+.as-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+  color: var(--text-secondary);
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+}
+
+.as-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--soft-yellow);
+  border-top-color: var(--deep-red);
+  border-radius: 50%;
+  animation: as-spin 0.8s linear infinite;
+}
+
+@keyframes as-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Page header ────────────────────────────────── */
+.as-page-header {
+  margin-bottom: 1.5rem;
+}
+
+.as-page-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+}
+
+.as-page-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── Alerts ─────────────────────────────────────── */
+.as-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.87rem;
+  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.as-alert button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.as-alert button:hover {
+  opacity: 1;
+}
+
+.as-alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.as-alert-success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+[data-theme="dark"] .as-alert-error {
+  background: rgba(185, 28, 28, 0.15);
+  border-color: rgba(185, 28, 28, 0.3);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .as-alert-success {
+  background: rgba(22, 101, 52, 0.15);
+  border-color: rgba(22, 101, 52, 0.3);
+  color: #86efac;
+}
+
+/* ── Sections ───────────────────────────────────── */
+.as-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1.5px solid var(--input-border);
+}
+
+.as-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.as-section-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep-red);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--soft-yellow);
+  display: inline-block;
+}
+
+/* ── Grid layouts ───────────────────────────────── */
+.as-grid-2,
+.as-grid-3 {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 480px) {
+  .as-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .as-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 720px) {
+  .as-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Full-width field inside a 2-col grid */
+.as-field-full {
+  grid-column: 1 / -1;
+}
+
+/* ── Field ──────────────────────────────────────── */
+.as-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.as-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.as-helper {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Input ──────────────────────────────────────── */
+.as-input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--input-text);
+  background: var(--input-bg);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  font-family: inherit;
+}
+
+.as-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.as-input:focus {
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.as-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+/* Input with suffix (%, min) */
+.as-input-suffix-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.as-input-suffix-wrap:focus-within {
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.as-input-suffix {
+  flex: 1;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  outline: none;
+}
+
+.as-suffix {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  background: linear-gradient(135deg, var(--soft-yellow), var(--amber));
+  color: var(--deep-red);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Invoice toggles ────────────────────────────── */
+.as-toggles-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+  .as-toggles-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+.as-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.87rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Toggle switch */
+.as-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.as-switch input {
+  display: none;
+}
+
+.as-switch-thumb {
+  position: absolute;
+  inset: 0;
+  background: var(--input-border);
+  border-radius: 99px;
+  transition: background var(--transition-fast);
+}
+
+.as-switch-thumb::after {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.as-switch input:checked~.as-switch-thumb {
+  background: var(--deep-red);
+}
+
+.as-switch input:checked~.as-switch-thumb::after {
+  transform: translateX(19px);
+}
+
+/* ── Social icons ───────────────────────────────── */
+.as-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.as-fb {
+  background: #1877f2;
+}
+
+.as-ig {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.as-tw {
+  background: #000;
+  font-size: 0.65rem;
+}
+
+/* ── Save row ───────────────────────────────────── */
+.as-save-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.as-btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
+  color: var(--text-white);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.as-btn-save:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.as-btn-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.as-btn-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: as-spin 0.7s linear infinite;
+}
+
+/* ── Small phone tweaks ──────────────────────────── */
+@media (max-width: 360px) {
+  .as-container {
+    padding: 1rem 0.75rem;
+  }
+
+  .as-page-title {
+    font-size: 1.3rem;
+  }
+
+  .as-btn-save {
+    width: 100%;
+    justify-content: center;
+  }
+}

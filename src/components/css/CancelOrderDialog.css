@@ -1,0 +1,418 @@
+/* ========================================
+   CANCEL ORDER DIALOG STYLES
+   ======================================== */
+
+/* Dialog Paper */
+.cancel-order-dialog .MuiDialog-paper {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  animation: dialogZoomIn 0.3s ease;
+}
+
+@keyframes dialogZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Header */
+.cancel-order-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(249, 115, 22, 0.05));
+  border-bottom: 1px solid var(--input-border);
+}
+
+.cancel-order-icon {
+  font-size: 28px;
+  color: var(--deep-red);
+}
+
+.cancel-order-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Content */
+.cancel-order-content {
+  padding: 1.5rem;
+}
+
+/* Loading State */
+.cancel-order-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 1rem;
+}
+
+.cancel-order-loading .MuiCircularProgress-root {
+  color: var(--deep-red);
+}
+
+.cancel-order-loading p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Alert Styles */
+.cancel-order-alert {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.cancel-order-alert.warning {
+  background: rgba(252, 181, 59, 0.1);
+  border-left: 3px solid var(--amber);
+}
+
+.cancel-order-alert.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 3px solid var(--deep-red);
+}
+
+.cancel-order-alert .MuiSvgIcon-root {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.cancel-order-alert.warning .MuiSvgIcon-root {
+  color: var(--amber);
+}
+
+.cancel-order-alert.error .MuiSvgIcon-root {
+  color: var(--deep-red);
+}
+
+.cancel-order-alert-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.cancel-order-alert-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Timer Section */
+.cancel-order-timer {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.cancel-order-timer .MuiSvgIcon-root {
+  font-size: 22px;
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.cancel-order-timer-content {
+  flex: 1;
+}
+
+.cancel-order-timer-content p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.5rem 0;
+}
+
+.cancel-order-timer-content strong {
+  color: #3b82f6;
+  font-weight: 700;
+}
+
+.cancel-order-progress {
+  height: 6px;
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cancel-order-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Textarea */
+.cancel-order-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--input-text);
+  resize: vertical;
+  transition: all var(--transition-fast);
+  margin-top: 0.5rem;
+}
+
+.cancel-order-textarea:focus {
+  outline: none;
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.cancel-order-textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* Error Message */
+.cancel-order-error {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 3px solid var(--deep-red);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--deep-red);
+  margin-top: 1rem;
+}
+
+/* Footer */
+.cancel-order-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--input-border);
+  background: var(--card-bg);
+}
+
+.cancel-order-keep-btn {
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cancel-order-keep-btn:hover {
+  border-color: var(--deep-red);
+  color: var(--deep-red);
+  transform: translateY(-2px);
+}
+
+.cancel-order-keep-btn:active {
+  transform: scale(0.97);
+}
+
+.cancel-order-keep-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-order-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, var(--deep-red), #f97316);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.cancel-order-cancel-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cancel-order-cancel-btn:hover::before {
+  left: 100%;
+}
+
+.cancel-order-cancel-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.cancel-order-cancel-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cancel-order-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-order-cancel-btn .MuiCircularProgress-root {
+  color: white;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Mobile */
+@media (max-width: 600px) {
+  .cancel-order-header {
+    padding: 1rem;
+  }
+
+  .cancel-order-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .cancel-order-icon {
+    font-size: 24px;
+  }
+
+  .cancel-order-content {
+    padding: 1rem;
+  }
+
+  .cancel-order-alert {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cancel-order-timer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cancel-order-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .cancel-order-keep-btn,
+  .cancel-order-cancel-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cancel-order-alert-title {
+    font-size: 0.85rem;
+  }
+
+  .cancel-order-alert-text {
+    font-size: 0.75rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .cancel-order-header {
+    padding: 0.875rem;
+  }
+
+  .cancel-order-header h2 {
+    font-size: 1rem;
+  }
+
+  .cancel-order-icon {
+    font-size: 20px;
+  }
+
+  .cancel-order-content {
+    padding: 0.875rem;
+  }
+
+  .cancel-order-alert {
+    padding: 0.75rem;
+  }
+
+  .cancel-order-timer {
+    padding: 0.75rem;
+  }
+
+  .cancel-order-textarea {
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
+
+  .cancel-order-keep-btn,
+  .cancel-order-cancel-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Dark Mode Enhancements */
+[data-theme="dark"] .cancel-order-alert.warning {
+  background: rgba(252, 181, 59, 0.08);
+}
+
+[data-theme="dark"] .cancel-order-alert.error {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+[data-theme="dark"] .cancel-order-timer {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* Animation for progress bar */
+@keyframes progressShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cancel-order-progress-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+  background-size: 200% 100%;
+  animation: progressShimmer 2s ease-in-out infinite;
+}

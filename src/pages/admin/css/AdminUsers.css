@@ -1,0 +1,805 @@
+/* ═══════════════════════════════════════════════════════════════
+   AdminUsers.css
+   Mobile-first card layout · Uses :root CSS variables
+   No viewport scrollbars · Floating icon background
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Root page wrapper ───────────────────────────────────────── */
+.au-root {
+  position: relative;
+  min-height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-gradient-mid) 50%,
+      var(--bg-gradient-end) 100%);
+}
+
+/* ── Floating background icons ───────────────────────────────── */
+.au-bg-icon {
+  position: fixed;
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  top: calc(4% + var(--i) * 9.2%);
+  left: calc(1% + var(--i) * 9.8%);
+  z-index: 0;
+  animation: au-float calc(7s + var(--i) * 1.2s) ease-in-out infinite alternate;
+}
+
+@keyframes au-float {
+  from {
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  to {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+/* ── Loading ─────────────────────────────────────────────────── */
+.au-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+  position: relative;
+  overflow: hidden;
+}
+
+.au-loading-emoji {
+  font-size: 3rem;
+  animation: au-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes au-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.au-loading-text {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ── Container ───────────────────────────────────────────────── */
+.au-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  box-sizing: border-box;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.au-header {
+  margin-bottom: 20px;
+}
+
+.au-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  font-weight: 800;
+  color: var(--deep-red);
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+
+.au-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Stats row ───────────────────────────────────────────────── */
+.au-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.au-stat {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(167, 39, 3, 0.07);
+  transition: transform var(--transition-fast);
+}
+
+.au-stat:hover {
+  transform: translateY(-2px);
+}
+
+.au-stat-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.au-stat-num {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--deep-red);
+  margin: 0;
+  line-height: 1;
+}
+
+.au-stat-lbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Search ──────────────────────────────────────────────────── */
+.au-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.au-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  font-size: 1rem !important;
+  pointer-events: none;
+}
+
+.au-search {
+  width: 100%;
+  padding: 10px 38px 10px 40px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.83rem;
+  color: var(--input-text);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.au-search::placeholder {
+  color: var(--input-placeholder);
+}
+
+.au-search:focus {
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.au-search-clear {
+  position: absolute;
+  right: 10px;
+  background: var(--text-muted);
+  border: none;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.au-search-info {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0 0 14px 4px;
+}
+
+.au-search-info strong {
+  color: var(--deep-red);
+}
+
+.au-search-info em {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.au-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.au-alert button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 0.8rem;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.au-alert-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #b91c1c;
+}
+
+/* ── Empty ───────────────────────────────────────────────────── */
+.au-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.au-empty-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.au-empty p {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Cards grid ──────────────────────────────────────────────── */
+.au-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* ── Single user card ────────────────────────────────────────── */
+.au-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(167, 39, 3, 0.07);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  animation: au-card-in 0.35s ease both;
+  animation-delay: var(--delay, 0s);
+  position: relative;
+  overflow: hidden;
+}
+
+.au-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--deep-red), var(--amber));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.au-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.au-card:hover::after {
+  opacity: 1;
+}
+
+@keyframes au-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Card top: avatar + name + status dot ───────────────────── */
+.au-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.au-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid));
+  border: 2px solid rgba(167, 39, 3, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.3rem;
+}
+
+.au-card-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.au-user-name {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.au-user-email {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Online/offline dot */
+.au-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.au-dot-active {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+.au-dot-inactive {
+  background: #d1d5db;
+}
+
+/* ── Card body: info rows ────────────────────────────────────── */
+.au-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(167, 39, 3, 0.06);
+  border-bottom: 1px solid rgba(167, 39, 3, 0.06);
+}
+
+.au-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.au-info-lbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.au-info-val {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  word-break: break-all;
+}
+
+/* Status badge inside body */
+.au-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.au-active {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.au-inactive {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+/* ── Card footer: role select + action buttons ──────────────── */
+.au-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Role dropdown */
+.au-role-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.5px solid;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 26px;
+}
+
+.role-admin {
+  background: #fff0f0;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.role-delivery {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.role-user {
+  background: #f0fdf4;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+/* Action buttons */
+.au-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.au-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid;
+  transition: all var(--transition-fast);
+}
+
+.au-action-btn svg {
+  font-size: 0.85rem !important;
+}
+
+.au-edit-btn {
+  background: rgba(167, 39, 3, 0.06);
+  color: var(--deep-red);
+  border-color: rgba(167, 39, 3, 0.2);
+}
+
+.au-edit-btn:hover {
+  background: rgba(167, 39, 3, 0.12);
+  border-color: var(--deep-red);
+  transform: translateY(-1px);
+}
+
+.au-delete-btn {
+  background: rgba(239, 68, 68, 0.06);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.au-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #ef4444;
+  transform: translateY(-1px);
+}
+
+/* ── Count label ─────────────────────────────────────────────── */
+.au-count-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.au-clear-link {
+  background: none;
+  border: none;
+  color: var(--deep-red);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DIALOGS
+   ═══════════════════════════════════════════════════════════════ */
+.au-dialog-paper {
+  background: var(--card-bg) !important;
+  border-radius: var(--radius-xl) !important;
+}
+
+.au-dialog-title {
+  font-family: 'Baloo 2', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem !important;
+  color: var(--deep-red) !important;
+  position: relative;
+}
+
+.au-dialog-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(167, 39, 3, 0.08);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--deep-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.au-dialog-content {
+  padding-top: 8px !important;
+}
+
+.au-dialog-icon {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.au-dialog-msg {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.au-dialog-msg strong {
+  color: var(--text-primary);
+}
+
+/* ── Edit form ───────────────────────────────────────────────── */
+.au-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.au-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.au-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.au-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  color: var(--input-text);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.au-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.au-input:focus {
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.au-select {
+  cursor: pointer;
+}
+
+/* ── Dialog actions ──────────────────────────────────────────── */
+.au-dialog-actions {
+  justify-content: center !important;
+  gap: 12px;
+  padding-bottom: 20px !important;
+}
+
+.au-dlg-btn {
+  padding: 10px 28px;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  min-width: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.au-dlg-cancel {
+  background: rgba(167, 39, 3, 0.07);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--input-border);
+}
+
+.au-dlg-cancel:hover {
+  background: rgba(167, 39, 3, 0.12);
+}
+
+.au-dlg-save {
+  background: linear-gradient(135deg, var(--deep-red), var(--btn-gradient-end));
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.au-dlg-save:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.au-dlg-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.au-dlg-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.au-dlg-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .au-container {
+    padding: 14px 12px 28px;
+  }
+
+  .au-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .au-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .au-stat {
+    padding: 10px;
+  }
+
+  .au-stat-num {
+    font-size: 1.2rem;
+  }
+
+  .au-card {
+    padding: 13px;
+  }
+
+  .au-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .au-role-select {
+    width: 100%;
+  }
+
+  .au-card-actions {
+    justify-content: flex-end;
+  }
+
+  .au-dlg-btn {
+    min-width: 80px;
+    padding: 9px 18px;
+  }
+}
+
+@media (max-width: 899px) and (orientation: landscape) {
+  .au-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .au-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

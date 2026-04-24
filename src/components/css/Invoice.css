@@ -1,0 +1,619 @@
+/* ========================================
+   INVOICE PAGE STYLES
+   ======================================== */
+
+/* Container */
+.invoice-container {
+  padding: 1rem;
+  background: linear-gradient(135deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-gradient-mid) 50%,
+      var(--bg-gradient-end) 100%);
+  min-height: 100vh;
+}
+
+/* Loading State */
+.invoice-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.invoice-loading .MuiCircularProgress-root {
+  color: var(--deep-red);
+}
+
+/* Action Buttons */
+.invoice-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.invoice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.invoice-btn.download {
+  background: linear-gradient(135deg, var(--deep-red), #f97316);
+  color: white;
+}
+
+.invoice-btn.download:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.invoice-btn.print {
+  background: transparent;
+  border: 1.5px solid var(--deep-red);
+  color: var(--deep-red);
+}
+
+.invoice-btn.print:hover {
+  background: var(--deep-red);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Invoice Content */
+.invoice-content {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header Section */
+.invoice-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.invoice-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.invoice-store-icon {
+  font-size: 40px;
+  color: var(--deep-red);
+}
+
+.invoice-shop-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--deep-red), #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.invoice-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.invoice-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.invoice-contact p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.invoice-contact p svg {
+  font-size: 14px;
+  color: var(--deep-red);
+}
+
+/* Divider */
+.invoice-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--deep-red), var(--amber), transparent);
+  margin: 1rem 0;
+  border-radius: 2px;
+}
+
+.invoice-divider-light {
+  height: 1px;
+  background: var(--input-border);
+  margin: 0.5rem 0;
+}
+
+/* Title Section */
+.invoice-title-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.invoice-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.invoice-badges {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.invoice-badge {
+  padding: 0.2rem 0.6rem;
+  background: rgba(252, 181, 59, 0.1);
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  color: var(--amber);
+  border: 1px solid rgba(252, 181, 59, 0.3);
+}
+
+/* Details Grid */
+.invoice-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.invoice-detail-card {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+[data-theme="dark"] .invoice-detail-card {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.invoice-detail-card h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem 0;
+}
+
+.invoice-order-id {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--deep-red);
+  margin: 0;
+}
+
+.invoice-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0 0;
+}
+
+.invoice-delivery-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.invoice-delivery-badge.pickup {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.invoice-delivery-badge.delivery {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.invoice-delivery-fee {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0 0;
+}
+
+/* Customer Card */
+.invoice-customer-card {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .invoice-customer-card {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.invoice-customer-card h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem 0;
+}
+
+.invoice-customer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.invoice-customer-grid p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.invoice-address p {
+  line-height: 1.4;
+}
+
+/* Items Table */
+.invoice-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.invoice-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.invoice-items-table thead tr {
+  background: linear-gradient(135deg, rgba(167, 39, 3, 0.08), rgba(249, 115, 22, 0.05));
+  border-radius: var(--radius-sm);
+}
+
+.invoice-items-table th {
+  padding: 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.invoice-items-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--input-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.invoice-items-table tr:last-child td {
+  border-bottom: none;
+}
+
+.invoice-item-detail {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.invoice-text-center {
+  text-align: center;
+}
+
+.invoice-text-right {
+  text-align: right;
+}
+
+.invoice-bold {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Summary Section */
+.invoice-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.invoice-payment-info {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+[data-theme="dark"] .invoice-payment-info {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.invoice-payment-info h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem 0;
+}
+
+.invoice-payment-info p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0.25rem 0;
+}
+
+.invoice-payment-status {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.invoice-payment-status.paid {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.invoice-payment-status.pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.invoice-totals {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: right;
+}
+
+[data-theme="dark"] .invoice-totals {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.invoice-totals p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0.25rem 0;
+}
+
+.invoice-discount {
+  color: #22c55e !important;
+}
+
+.invoice-grand-total {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--deep-red);
+  margin-top: 0.5rem !important;
+}
+
+[data-theme="dark"] .invoice-grand-total {
+  color: var(--amber);
+}
+
+/* Footer */
+.invoice-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--input-border);
+}
+
+.invoice-footer p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0;
+}
+
+.invoice-footer-contact {
+  font-size: 0.65rem !important;
+}
+
+.invoice-footer-note {
+  font-style: italic;
+  font-size: 0.6rem !important;
+}
+
+/* Close Button */
+.invoice-close {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.invoice-close-btn {
+  padding: 0.6rem 2rem;
+  background: linear-gradient(135deg, var(--deep-red), #f97316);
+  color: white;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.invoice-close-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+
+  .invoice-actions,
+  .invoice-close {
+    display: none;
+  }
+
+  .invoice-content {
+    box-shadow: none;
+    padding: 0;
+    background: white;
+  }
+
+  .invoice-btn {
+    display: none;
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .invoice-container {
+    padding: 0.75rem;
+  }
+
+  .invoice-content {
+    padding: 1rem;
+  }
+
+  .invoice-details-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .invoice-summary {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .invoice-totals {
+    text-align: left;
+  }
+
+  .invoice-shop-name {
+    font-size: 1.25rem;
+  }
+
+  .invoice-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .invoice-container {
+    padding: 0.5rem;
+  }
+
+  .invoice-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .invoice-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .invoice-content {
+    padding: 0.75rem;
+  }
+
+  .invoice-logo {
+    flex-direction: column;
+  }
+
+  .invoice-shop-name {
+    font-size: 1rem;
+  }
+
+  .invoice-contact p {
+    font-size: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .invoice-title {
+    font-size: 1rem;
+  }
+
+  .invoice-items-table th,
+  .invoice-items-table td {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .invoice-customer-grid p {
+    font-size: 0.7rem;
+  }
+
+  .invoice-totals p {
+    font-size: 0.7rem;
+  }
+
+  .invoice-grand-total {
+    font-size: 0.9rem;
+  }
+
+  .invoice-footer p {
+    font-size: 0.6rem;
+  }
+}

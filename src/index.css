@@ -1,0 +1,520 @@
+/* Global CSS Variables - Available EVERYWHERE */
+:root {
+  --olive: #84994f;
+  --soft-yellow: #ffe797;
+  --amber: #fcb53b;
+  --deep-red: #a72703;
+  --deep-red-hover: #8b2002;
+  --bg-gradient-start: #fef3c7;
+  --bg-gradient-mid: #fed7aa;
+  --bg-gradient-end: #fecaca;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --text-primary: #374151;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-white: #ffffff;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --input-text: #1f2937;
+  --input-placeholder: #9ca3af;
+  --input-focus-ring: rgba(239, 68, 68, 0.2);
+  --btn-gradient-start: #ef4444;
+  --btn-gradient-end: #f97316;
+  --circle1-bg: #fecaca;
+  --circle2-bg: #fef3c7;
+  --circle-opacity: 0.15;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(167, 39, 3, 0.3);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+}
+
+[data-theme="dark"] {
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-mid: #16213e;
+  --bg-gradient-end: #0f3460;
+  --card-bg: rgba(30, 30, 46, 0.95);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --input-bg: #1f2937;
+  --input-border: #374151;
+  --input-text: #f3f4f6;
+  --input-placeholder: #6b7280;
+  --input-focus-ring: rgba(239, 68, 68, 0.3);
+  --circle1-bg: linear-gradient(135deg, #ef4444, #f97316);
+  --circle2-bg: linear-gradient(135deg, #f97316, #ef4444);
+  --circle-opacity: 0.1;
+}
+
+:root {
+  --public-navbar-offset: 84px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family:
+    "Segoe UI",
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at top, rgba(252, 181, 59, 0.16), transparent 28%),
+    linear-gradient(
+      145deg,
+      var(--bg-gradient-start) 0%,
+      var(--bg-gradient-mid) 50%,
+      var(--bg-gradient-end) 100%
+    );
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-wrapper {
+  min-height: calc(100vh - var(--public-navbar-offset));
+}
+
+.app-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  gap: 1.25rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(252, 181, 59, 0.2), transparent 22%),
+    radial-gradient(circle at 80% 18%, rgba(167, 39, 3, 0.2), transparent 20%),
+    linear-gradient(135deg, #fff8ea 0%, #ffe1bd 48%, #ffc9a9 100%);
+  transition:
+    opacity 0.55s ease,
+    visibility 0.55s ease,
+    transform 0.55s ease;
+}
+
+.app-loading--hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.app-loading__shell {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  display: grid;
+  place-items: center;
+}
+
+.app-loading__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  border: 2px solid rgba(167, 39, 3, 0.08);
+}
+
+.app-loading__ring--outer {
+  border-top-color: rgba(167, 39, 3, 0.95);
+  border-right-color: rgba(252, 181, 59, 0.95);
+  animation: appLoaderSpin 1.35s linear infinite;
+}
+
+.app-loading__ring--inner {
+  inset: 14px;
+  border-bottom-color: rgba(167, 39, 3, 0.78);
+  border-left-color: rgba(252, 181, 59, 0.78);
+  animation: appLoaderSpinReverse 1.9s linear infinite;
+}
+
+.app-loading__logo-wrap {
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0.9rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 18px 40px rgba(167, 39, 3, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: appLoaderPulse 1.8s ease-in-out infinite;
+}
+
+.app-loading__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-loading__text {
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.app-loading__title {
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #7f1d1d;
+}
+
+.app-loading__subtitle {
+  font-size: 0.98rem;
+  color: rgba(69, 26, 3, 0.78);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.not-found-page {
+  position: relative;
+  min-height: calc(100vh - var(--public-navbar-offset));
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem 3rem;
+  overflow: hidden;
+}
+
+.not-found-page__glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(16px);
+  opacity: 0.65;
+}
+
+.not-found-page__glow--left {
+  width: 18rem;
+  height: 18rem;
+  top: 8%;
+  left: -4rem;
+  background: rgba(252, 181, 59, 0.32);
+}
+
+.not-found-page__glow--right {
+  width: 22rem;
+  height: 22rem;
+  right: -6rem;
+  bottom: 5%;
+  background: rgba(167, 39, 3, 0.18);
+}
+
+.not-found-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  width: min(100%, 1100px);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.64);
+  box-shadow:
+    0 24px 60px rgba(109, 40, 17, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+}
+
+.not-found-card__media {
+  position: relative;
+  min-height: 420px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.76), transparent 42%),
+    linear-gradient(160deg, #fff4db 0%, #ffd8b8 100%);
+}
+
+.not-found-card__orbit {
+  position: absolute;
+  border: 2px dashed rgba(167, 39, 3, 0.16);
+  border-radius: 50%;
+}
+
+.not-found-card__orbit--outer {
+  width: 320px;
+  height: 320px;
+  animation: appLoaderSpin 18s linear infinite;
+}
+
+.not-found-card__orbit--inner {
+  width: 220px;
+  height: 220px;
+  border-style: solid;
+  border-color: rgba(252, 181, 59, 0.22);
+  animation: appLoaderSpinReverse 14s linear infinite;
+}
+
+.not-found-card__logo-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  padding: 1.25rem;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 50px rgba(167, 39, 3, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: rotate(-6deg);
+}
+
+.not-found-card__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.not-found-card__badge {
+  position: absolute;
+  bottom: 1.35rem;
+  left: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.82);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 16px 30px rgba(17, 24, 39, 0.18);
+}
+
+.not-found-card__content {
+  display: grid;
+  align-content: center;
+  gap: 1.2rem;
+}
+
+.not-found-card__eyebrow {
+  margin: 0;
+  color: #a72703;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.not-found-card__title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.45rem);
+  line-height: 0.97;
+  color: #1f2937;
+}
+
+.not-found-card__description {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: rgba(31, 41, 55, 0.78);
+}
+
+.not-found-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.not-found-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-width: 176px;
+  padding: 0.95rem 1.2rem;
+  border-radius: 18px;
+  font-weight: 700;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.not-found-button:hover {
+  transform: translateY(-2px);
+}
+
+.not-found-button--primary {
+  color: #fff;
+  background: linear-gradient(135deg, #a72703, #f97316);
+  box-shadow: 0 18px 36px rgba(167, 39, 3, 0.24);
+}
+
+.not-found-button--secondary {
+  border: 1px solid rgba(167, 39, 3, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: #1f2937;
+}
+
+.not-found-card__tips {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.not-found-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.56);
+  color: rgba(31, 41, 55, 0.84);
+}
+
+@keyframes appLoaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appLoaderSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes appLoaderPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 900px) {
+  .not-found-card {
+    grid-template-columns: 1fr;
+  }
+
+  .not-found-card__media {
+    min-height: 300px;
+  }
+
+  .not-found-card__content {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .not-found-card__tips {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --public-navbar-offset: 72px;
+  }
+
+  .app-loading__shell {
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .app-loading__logo-wrap {
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 20px;
+  }
+
+  .not-found-page {
+    padding-inline: 0.85rem;
+  }
+
+  .not-found-card {
+    padding: 1.2rem;
+    border-radius: 24px;
+  }
+
+  .not-found-card__media {
+    min-height: 250px;
+  }
+
+  .not-found-card__orbit--outer {
+    width: 220px;
+    height: 220px;
+  }
+
+  .not-found-card__orbit--inner {
+    width: 150px;
+    height: 150px;
+  }
+
+  .not-found-card__logo-wrap {
+    width: 126px;
+    height: 126px;
+    border-radius: 28px;
+  }
+
+  .not-found-card__badge {
+    left: 0.8rem;
+    right: 0.8rem;
+    justify-content: center;
+    font-size: 0.84rem;
+  }
+
+  .not-found-button {
+    width: 100%;
+  }
+
+  .not-found-tip {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+

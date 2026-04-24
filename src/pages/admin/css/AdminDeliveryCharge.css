@@ -1,0 +1,485 @@
+/* =============================================
+   AdminDeliveryCharge.css
+   Uses CSS variables defined in index.css / :root
+   Mobile-first, card layout, no overflow scroll
+   ============================================= */
+
+/* ── Root wrapper ── */
+.adc-root {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-mid),
+    var(--bg-gradient-end)
+  );
+  padding: 16px 12px 32px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* ── Decorative floating food icons in background ── */
+.adc-bg-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.adc-bg-icon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.06;
+  animation: adc-float linear infinite;
+  user-select: none;
+}
+
+/* Spread them around the viewport */
+.adc-bg-icon--1  { top:  5%; left:  3%; font-size: 3rem; animation-duration: 18s; animation-delay: 0s; }
+.adc-bg-icon--2  { top: 12%; left: 88%; font-size: 2.4rem; animation-duration: 22s; animation-delay: 2s; }
+.adc-bg-icon--3  { top: 25%; left: 15%; animation-duration: 20s; animation-delay: 4s; }
+.adc-bg-icon--4  { top: 35%; left: 75%; font-size: 2.8rem; animation-duration: 25s; animation-delay: 1s; }
+.adc-bg-icon--5  { top: 50%; left:  8%; font-size: 2.2rem; animation-duration: 19s; animation-delay: 6s; }
+.adc-bg-icon--6  { top: 60%; left: 92%; animation-duration: 23s; animation-delay: 3s; }
+.adc-bg-icon--7  { top: 70%; left: 40%; font-size: 3.2rem; animation-duration: 21s; animation-delay: 7s; }
+.adc-bg-icon--8  { top: 80%; left: 60%; animation-duration: 17s; animation-delay: 5s; }
+.adc-bg-icon--9  { top: 15%; left: 50%; font-size: 2.6rem; animation-duration: 24s; animation-delay: 9s; }
+.adc-bg-icon--10 { top: 88%; left: 20%; animation-duration: 20s; animation-delay: 2s; }
+.adc-bg-icon--11 { top: 45%; left: 55%; font-size: 2rem; animation-duration: 26s; animation-delay: 8s; }
+.adc-bg-icon--12 { top: 92%; left: 80%; font-size: 2.4rem; animation-duration: 18s; animation-delay: 4s; }
+
+@keyframes adc-float {
+  0%   { transform: translateY(0px) rotate(0deg);   }
+  50%  { transform: translateY(-18px) rotate(8deg); }
+  100% { transform: translateY(0px) rotate(0deg);   }
+}
+
+/* ── Main container ── */
+.adc-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Loading state ── */
+.adc-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.adc-spinner {
+  color: var(--deep-red) !important;
+}
+
+/* ── Header card ── */
+.adc-header-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adc-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adc-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--deep-red);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.adc-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Add button ── */
+.adc-btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
+  color: var(--text-white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  align-self: flex-start;
+}
+
+.adc-btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.adc-btn-add:active {
+  transform: translateY(0);
+}
+
+/* ── Alert ── */
+.adc-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.adc-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: var(--deep-red);
+}
+
+.adc-alert-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: inherit;
+  opacity: 0.6;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.adc-alert-close:hover {
+  opacity: 1;
+}
+
+/* ── Empty state ── */
+.adc-empty {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.adc-empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.adc-empty-text {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.adc-empty-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Card grid ── */
+.adc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* ── Single delivery card ── */
+.adc-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.adc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.adc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adc-card-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--soft-yellow);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.adc-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.adc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.adc-icon-btn--edit {
+  background: rgba(132, 153, 79, 0.12);
+  color: var(--olive);
+}
+
+.adc-icon-btn--edit:hover {
+  background: rgba(132, 153, 79, 0.25);
+  transform: scale(1.1);
+}
+
+.adc-icon-btn--delete {
+  background: rgba(167, 39, 3, 0.1);
+  color: var(--deep-red);
+}
+
+.adc-icon-btn--delete:hover {
+  background: rgba(167, 39, 3, 0.2);
+  transform: scale(1.1);
+}
+
+.adc-card-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adc-card-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.adc-card-town {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.adc-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.adc-charge-amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--deep-red);
+}
+
+/* ── Badges ── */
+.adc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.adc-badge--free {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.adc-badge--paid {
+  background: #f3f4f6;
+  color: var(--text-secondary);
+}
+
+/* ── Total count row ── */
+.adc-total {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.adc-total-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
+  color: var(--text-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Dialog overrides (MUI) ── */
+.adc-dialog-title {
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  padding-bottom: 8px !important;
+}
+
+.adc-dialog-content {
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px !important;
+}
+
+.adc-dialog-field {
+  margin-top: 12px !important;
+}
+
+.adc-dialog-switch {
+  margin-top: 12px !important;
+}
+
+.adc-dialog-actions {
+  padding: 12px 20px 16px !important;
+  gap: 10px;
+}
+
+/* Dialog cancel button */
+.adc-btn-cancel {
+  color: var(--text-secondary) !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+}
+
+/* Dialog save button */
+.adc-btn-save {
+  padding: 9px 24px;
+  background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
+  color: var(--text-white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.adc-btn-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.adc-btn-save:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── Dark mode support ── */
+[data-theme="dark"] .adc-alert--error {
+  background: rgba(167, 39, 3, 0.15);
+  border-color: rgba(167, 39, 3, 0.4);
+}
+
+[data-theme="dark"] .adc-empty {
+  background: var(--card-bg);
+}
+
+[data-theme="dark"] .adc-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+[data-theme="dark"] .adc-card-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .adc-badge--free {
+  background: rgba(6, 95, 70, 0.3);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .adc-badge--paid {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+}
+
+/* ── Responsive: 2-column grid on wider phones / tablets ── */
+@media (min-width: 480px) {
+  .adc-root {
+    padding: 20px 16px 36px;
+  }
+
+  .adc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Tablet: header row layout ── */
+@media (min-width: 640px) {
+  .adc-header-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+  }
+
+  .adc-btn-add {
+    align-self: auto;
+    white-space: nowrap;
+  }
+
+  .adc-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* ── Desktop: 3-column grid ── */
+@media (min-width: 860px) {
+  .adc-root {
+    padding: 28px 24px 48px;
+  }
+
+  .adc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .adc-title {
+    font-size: 2rem;
+  }
+}

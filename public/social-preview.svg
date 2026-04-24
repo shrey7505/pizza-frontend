@@ -1,0 +1,26 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" rx="36" fill="url(#paint0_linear)" />
+  <circle cx="183" cy="132" r="110" fill="#FDE68A" fill-opacity="0.3" />
+  <circle cx="1042" cy="526" r="154" fill="#FB923C" fill-opacity="0.25" />
+  <rect x="92" y="84" width="1016" height="462" rx="34" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.42" />
+  <rect x="128" y="121" width="220" height="220" rx="42" fill="white" fill-opacity="0.9" />
+  <path d="M188.411 182.672C194.814 151.984 224.936 132.309 257.197 138.716C289.457 145.123 310.943 175.188 304.539 205.876L300.302 226.182L184.174 203.121L188.411 182.672Z" fill="#F59E0B"/>
+  <path d="M184.175 203.121L300.303 226.183C292.829 256.972 262.871 276.169 231.028 269.847C199.185 263.524 177.258 234.225 184.175 203.121Z" fill="#FDE68A"/>
+  <circle cx="227.379" cy="180.649" r="11.48" fill="#B91C1C"/>
+  <circle cx="259.933" cy="191.46" r="9.84" fill="#B91C1C"/>
+  <circle cx="244.43" cy="219.99" r="10.66" fill="#B91C1C"/>
+  <circle cx="212.08" cy="218.762" r="9.02" fill="#B91C1C"/>
+  <path d="M278.449 154.98C283.652 159.353 288.312 164.541 292.274 170.445" stroke="#7C2D12" stroke-width="8" stroke-linecap="round"/>
+  <path d="M210.582 248.285L237.527 209.001L195.675 200.69" stroke="#7C2D12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="394" y="246" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="1.5">Pizza Shop</text>
+  <text x="394" y="316" fill="#FFEDD5" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">Handcrafted pizzas, fast delivery, and a smoother ordering experience.</text>
+  <rect x="396" y="384" width="270" height="64" rx="20" fill="#111827" fill-opacity="0.88" />
+  <text x="433" y="425" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Fresh pizza delivered fast</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="74" y1="42" x2="1121" y2="608" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C2D12"/>
+      <stop offset="0.48" stop-color="#B91C1C"/>
+      <stop offset="1" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+</svg>
