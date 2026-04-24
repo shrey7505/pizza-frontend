@@ -33,6 +33,7 @@ import {
   ClearAll,
   Star,
 } from "@mui/icons-material";
+import "./css/SearchFilter.css";
 
 const SearchFilter = ({
   open,

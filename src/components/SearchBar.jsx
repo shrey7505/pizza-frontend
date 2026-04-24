@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { Search as SearchIcon, Close } from "@mui/icons-material";
 import API_URL from "../config/api";
+import "./css/SearchBar.css";
 
 const SearchBar = ({ onSearch, onSuggestionClick }) => {
   const [searchTerm, setSearchTerm] = useState("");

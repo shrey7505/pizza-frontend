@@ -1,0 +1,511 @@
+/* SearchBar.css */
+
+/* SearchBar Container */
+.searchbar-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Search Form */
+.searchbar-form {
+  width: 100%;
+}
+
+/* Input Wrapper */
+.searchbar-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchbar-input-wrapper:focus-within {
+  border-color: var(--deep-red);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+  transform: translateY(-1px);
+}
+
+/* Search Icon */
+.searchbar-icon {
+  position: absolute;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+.searchbar-icon svg {
+  font-size: 20px;
+}
+
+.searchbar-input-wrapper:focus-within .searchbar-icon {
+  color: var(--deep-red);
+}
+
+/* Input Field */
+.searchbar-input {
+  flex: 1;
+  width: 100%;
+  padding: 12px 48px 12px 48px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--input-text);
+  outline: none;
+  font-family: inherit;
+}
+
+.searchbar-input::placeholder {
+  color: var(--input-placeholder);
+  font-size: 14px;
+}
+
+/* Clear Button */
+.searchbar-clear {
+  position: absolute;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  margin: 0;
+  transition: all var(--transition-fast);
+  z-index: 1;
+}
+
+.searchbar-clear:hover {
+  color: var(--deep-red);
+  transform: scale(1.1);
+}
+
+.searchbar-clear svg {
+  font-size: 18px;
+}
+
+/* Popper Styles */
+.searchbar-popper {
+  margin-top: 8px !important;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Loading State */
+.searchbar-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  min-height: 100px;
+}
+
+.searchbar-loading .MuiCircularProgress-root {
+  color: var(--deep-red);
+}
+
+/* Suggestions List */
+.searchbar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide scrollbar but keep functionality */
+.searchbar-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.searchbar-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.searchbar-list::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: var(--radius-pill);
+}
+
+.searchbar-list::-webkit-scrollbar-thumb:hover {
+  background: var(--deep-red);
+}
+
+/* List Item */
+.searchbar-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.searchbar-list-item:last-child {
+  border-bottom: none;
+}
+
+.searchbar-list-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateX(4px);
+}
+
+[data-theme="dark"] .searchbar-list-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Avatar/Image */
+.searchbar-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-gradient-start);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.searchbar-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-fast);
+}
+
+.searchbar-list-item:hover .searchbar-avatar-img {
+  transform: scale(1.1);
+}
+
+/* Item Content */
+.searchbar-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchbar-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.searchbar-item-price {
+  font-size: 13px;
+  color: var(--deep-red);
+  font-weight: 600;
+  display: inline-block;
+  background: rgba(167, 39, 3, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+[data-theme="dark"] .searchbar-item-price {
+  background: rgba(167, 39, 3, 0.2);
+}
+
+/* Responsive Design */
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .searchbar-container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .searchbar-input {
+    padding: 10px 44px 10px 44px;
+    font-size: 15px;
+  }
+
+  .searchbar-icon svg {
+    font-size: 18px;
+  }
+
+  .searchbar-clear svg {
+    font-size: 16px;
+  }
+
+  .searchbar-list-item {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .searchbar-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .searchbar-item-name {
+    font-size: 14px;
+  }
+
+  .searchbar-item-price {
+    font-size: 12px;
+  }
+
+  .searchbar-popper {
+    max-height: 350px;
+  }
+
+  .searchbar-list {
+    max-height: 350px;
+  }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .searchbar-container {
+    padding: 0 12px;
+  }
+
+  .searchbar-input {
+    padding: 8px 40px 8px 40px;
+    font-size: 14px;
+  }
+
+  .searchbar-input::placeholder {
+    font-size: 13px;
+  }
+
+  .searchbar-icon svg {
+    font-size: 16px;
+  }
+
+  .searchbar-clear {
+    right: 12px;
+  }
+
+  .searchbar-clear svg {
+    font-size: 14px;
+  }
+
+  .searchbar-list-item {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .searchbar-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .searchbar-item-name {
+    font-size: 13px;
+  }
+
+  .searchbar-item-price {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .searchbar-popper {
+    margin-top: 4px !important;
+    max-height: 300px;
+  }
+
+  .searchbar-list {
+    max-height: 300px;
+  }
+
+  .searchbar-loading {
+    padding: 24px;
+    min-height: 80px;
+  }
+
+  .searchbar-loading .MuiCircularProgress-root {
+    size: 20px;
+  }
+}
+
+/* Small Mobile (375px and below) */
+@media (max-width: 375px) {
+  .searchbar-container {
+    padding: 0 8px;
+  }
+
+  .searchbar-input {
+    padding: 8px 36px 8px 36px;
+    font-size: 13px;
+  }
+
+  .searchbar-icon {
+    left: 12px;
+  }
+
+  .searchbar-icon svg {
+    font-size: 14px;
+  }
+
+  .searchbar-clear {
+    right: 10px;
+  }
+
+  .searchbar-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .searchbar-item-name {
+    font-size: 12px;
+  }
+
+  .searchbar-item-price {
+    font-size: 10px;
+  }
+
+  .searchbar-list-item {
+    padding: 6px 10px;
+  }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .searchbar-popper {
+    max-height: 280px;
+  }
+
+  .searchbar-list {
+    max-height: 280px;
+  }
+
+  .searchbar-list-item {
+    padding: 8px 12px;
+  }
+
+  .searchbar-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Large Screens (1200px and above) */
+@media (min-width: 1200px) {
+  .searchbar-container {
+    max-width: 700px;
+  }
+
+  .searchbar-input {
+    padding: 14px 52px 14px 52px;
+    font-size: 17px;
+  }
+
+  .searchbar-icon svg {
+    font-size: 22px;
+  }
+
+  .searchbar-clear svg {
+    font-size: 20px;
+  }
+
+  .searchbar-list-item {
+    padding: 14px 20px;
+    gap: 14px;
+  }
+
+  .searchbar-avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .searchbar-item-name {
+    font-size: 16px;
+  }
+
+  .searchbar-item-price {
+    font-size: 14px;
+  }
+}
+
+/* Focus visible for accessibility */
+.searchbar-clear:focus-visible,
+.searchbar-list-item:focus-visible {
+  outline: 2px solid var(--deep-red);
+  outline-offset: 2px;
+}
+
+/* Active state for touch devices */
+.searchbar-list-item:active {
+  transform: scale(0.98);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth transitions for all interactive elements */
+.searchbar-input,
+.searchbar-clear,
+.searchbar-list-item,
+.searchbar-avatar-img {
+  transition: all var(--transition-fast);
+}
+
+/* No scrollbar on body when popper is open (handled by your main CSS) */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Ensure popper doesn't cause body scroll */
+.MuiPopper-root {
+  position: absolute !important;
+}
+
+/* Animation for new items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchbar-list-item {
+  animation: slideIn 0.2s ease-out;
+}
+
+/* Empty state styling (if needed) */
+.searchbar-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .searchbar-input-wrapper {
+    border-width: 2px;
+  }
+
+  .searchbar-list-item:hover {
+    outline: 1px solid currentColor;
+  }
+}
