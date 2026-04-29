@@ -1,6 +1,5 @@
 import { useState } from "react";
 import axios from "axios";
-import { Container, TextField, Button, Typography, Paper } from "@mui/material";
 import API_URL from "../config/api";
 import "./css/ForgotPassword.css";
 
@@ -11,7 +10,7 @@ function ForgotPassword() {
   // Custom Dialog State
   const [dialog, setDialog] = useState({
     open: false,
-    type: "info", // 'success', 'error', 'warning', 'info'
+    type: "info",
     title: "",
     message: "",
     submessage: "",
@@ -123,47 +122,102 @@ function ForgotPassword() {
   };
 
   return (
-    <>
-      <Container maxWidth="sm">
-        <Paper sx={{ p: 4, mt: 10 }}>
-          <Typography variant="h5" align="center" gutterBottom>
-            Forgot Password
-          </Typography>
+    <div className="fp-container">
+      <div className="fp-background">
+        <div className="fp-circle fp-circle-1"></div>
+        <div className="fp-circle fp-circle-2"></div>
+        <div className="fp-circle fp-circle-3"></div>
+      </div>
 
-          <Typography
-            variant="body2"
-            align="center"
-            color="textSecondary"
-            sx={{ mb: 3 }}
-          >
+      <div className="fp-card">
+        <div className="fp-card-header">
+          <div className="fp-icon-wrapper">
+            <svg
+              className="fp-lock-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <rect x="5" y="11" width="14" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h1 className="fp-title">Forgot Password?</h1>
+          <p className="fp-subtitle">
             Enter your email address and we'll send you a link to reset your
             password
-          </Typography>
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit}>
-            <TextField
-              label="Email Address"
-              type="email"
-              fullWidth
-              margin="normal"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={loading}
-              autoFocus
-            />
+        <form className="fp-form" onSubmit={handleSubmit}>
+          <div className="fp-input-group">
+            <label className="fp-label">Email Address</label>
+            <div className="fp-input-wrapper">
+              <svg
+                className="fp-input-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <input
+                type="email"
+                className="fp-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                placeholder="yourname@example.com"
+                autoFocus
+              />
+              {email && !loading && (
+                <button
+                  type="button"
+                  className="fp-clear-btn"
+                  onClick={() => setEmail("")}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
 
-            <Button
-              type="submit"
-              variant="contained"
-              fullWidth
-              disabled={loading}
-              sx={{ mt: 3, mb: 2 }}
+          <button
+            type="submit"
+            className={`fp-submit-btn ${loading ? "fp-loading" : ""}`}
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <svg className="fp-spinner" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a10 10 0 0 1 10 10" />
+                </svg>
+                Sending...
+              </>
+            ) : (
+              "Send Reset Link"
+            )}
+          </button>
+        </form>
+
+        <div className="fp-card-footer">
+          <a href="/login" className="fp-back-link">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
             >
-              {loading ? "Sending..." : "Send Reset Link"}
-            </Button>
-          </form>
-        </Paper>
-      </Container>
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Login
+          </a>
+        </div>
+      </div>
 
       {/* Custom Dialog */}
       {dialog.open && (
@@ -210,7 +264,7 @@ function ForgotPassword() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
 
