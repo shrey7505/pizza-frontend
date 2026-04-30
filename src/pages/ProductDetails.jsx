@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import {
-  Rating,
-  CircularProgress,
-} from "@mui/material";
+import { Rating, CircularProgress, Snackbar, Alert } from "@mui/material";
 import {
   AddShoppingCart,
   ArrowBack,
@@ -11,9 +8,8 @@ import {
   Add,
   LocalShipping,
   Security,
-  SupportAgent,
+  AccessTime,
   LocalPizza,
-  FavoriteBorder,
 } from "@mui/icons-material";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -35,6 +31,12 @@ const ProductDetails = () => {
   const [refreshKey, setRefreshKey] = useState(0);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [showDescription, setShowDescription] = useState(false);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
 
   const { addToCart } = useCart();
   const { user } = useAuth();
@@ -75,6 +77,13 @@ const ProductDetails = () => {
     return basePrice * selectedQuantity;
   };
 
+  const getDescriptionPreview = (description) => {
+    if (!description) return "";
+    const words = description.split(" ");
+    if (words.length <= 10) return description;
+    return words.slice(0, 10).join(" ") + "...";
+  };
+
   useEffect(() => {
     fetchProduct();
     window.scrollTo(0, 0);
@@ -105,6 +114,10 @@ const ProductDetails = () => {
     }
   };
 
+  const handleCloseSnackbar = () => {
+    setSnackbar({ ...snackbar, open: false });
+  };
+
   const handleAddToCart = async () => {
     if (!user) {
       navigate("/login");
@@ -132,9 +145,17 @@ const ProductDetails = () => {
     );
 
     if (result.success) {
-      alert(`${product.name} added to cart!`);
+      setSnackbar({
+        open: true,
+        message: `${product.name} added to cart successfully!`,
+        severity: "success",
+      });
     } else {
-      alert(result.message || "Error adding to cart");
+      setSnackbar({
+        open: true,
+        message: result.message || "Error adding to cart",
+        severity: "error",
+      });
     }
     setAddingToCart(false);
   };
@@ -158,12 +179,7 @@ const ProductDetails = () => {
         <div className="product-detail-error-alert">
           {error || "Product not found"}
         </div>
-        <button
-          className="product-detail-back-btn"
-          onClick={() => navigate("/menu")}
-        >
-          Back to Menu
-        </button>
+        
       </div>
     );
   }
@@ -174,46 +190,48 @@ const ProductDetails = () => {
       <div className="product-detail-bg-circle-2"></div>
 
       <div className="product-detail-main">
-        {/* Back Button */}
-        <button
-          className="product-detail-back-button"
-          onClick={() => navigate("/menu")}
-        >
-          <ArrowBack />
-          Back to Menu
-        </button>
+       
 
-        {/* Unified Product Card */}
         <div className="product-detail-card">
           <div className="product-detail-row">
-            {/* Product Image Section - Left Side */}
-            <div className="product-detail-image-section">
-              <div className="product-detail-image-frame">
-                {product.image && !imageError ? (
-                  <div className="product-detail-image-wrapper">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      onError={() => setImageError(true)}
-                      className="product-detail-image"
-                    />
-                  </div>
-                ) : (
-                  <div className="product-detail-placeholder">
-                    <LocalPizza className="product-detail-placeholder-icon" />
-                    <span className="product-detail-placeholder-text">
-                      {product.name}
-                    </span>
-                  </div>
-                )}
+            {/* Left Column - Image */}
+            <div className="product-detail-left-col">
+              <div className="product-detail-image-section">
+                <div className="product-detail-image-frame">
+                  {product.image && !imageError ? (
+                    <div className="product-detail-image-wrapper">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        onError={() => setImageError(true)}
+                        className="product-detail-image"
+                      />
+                    </div>
+                  ) : (
+                    <div className="product-detail-placeholder">
+                      <LocalPizza className="product-detail-placeholder-icon" />
+                      <span className="product-detail-placeholder-text">
+                        {product.name}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Product Info Section - Right Side */}
+            {/* Right Column - Content with Badge on Right Side */}
             <div className="product-detail-content">
+              {/* Category Badge - Right aligned above title */}
+              <div className="product-detail-category-badge-wrapper">
+                <div className="product-detail-category-badge">
+                  <span className="product-detail-category-badge-text">
+                    {product.category?.name || "Pizza"}
+                  </span>
+                </div>
+              </div>
+
               <h1 className="product-detail-title">{product.name}</h1>
 
-              {/* Rating */}
               <div className="product-detail-rating">
                 <Rating
                   value={product.averageRating || 0}
@@ -227,18 +245,33 @@ const ProductDetails = () => {
                 </span>
               </div>
 
-              <p className="product-detail-description">
-                {product.description ||
-                  "Delicious pizza made with fresh ingredients"}
-              </p>
-
               <div className="product-detail-price">
                 ₹{getCalculatedPrice(product, size, quantity)}
               </div>
 
+              <div className="product-detail-description">
+                <p className="product-detail-description-text">
+                  {showDescription
+                    ? product.description ||
+                      "Delicious pizza made with fresh ingredients"
+                    : getDescriptionPreview(
+                        product.description ||
+                          "Delicious pizza made with fresh ingredients",
+                      )}
+                </p>
+                {product.description &&
+                  product.description.split(" ").length > 10 && (
+                    <button
+                      className="product-detail-read-more"
+                      onClick={() => setShowDescription(!showDescription)}
+                    >
+                      {showDescription ? "Show Less" : "Show More"}
+                    </button>
+                  )}
+              </div>
+
               <div className="product-detail-divider"></div>
 
-              {/* Quantity Selector */}
               <div className="product-detail-quantity">
                 <span className="product-detail-label">Quantity</span>
                 <div className="product-detail-quantity-controls">
@@ -258,7 +291,6 @@ const ProductDetails = () => {
                 </div>
               </div>
 
-              {/* Size Selection */}
               {hasSizeOptions(product) && (
                 <div className="product-detail-option">
                   <span className="product-detail-label">Select Size</span>
@@ -266,7 +298,9 @@ const ProductDetails = () => {
                     {product.sizes.map((sizeOption) => (
                       <button
                         key={sizeOption.name}
-                        className={`product-detail-option-btn ${size === sizeOption.name ? "active" : ""}`}
+                        className={`product-detail-option-btn ${
+                          size === sizeOption.name ? "active" : ""
+                        }`}
                         onClick={() => setSize(sizeOption.name)}
                       >
                         {sizeOption.name.charAt(0).toUpperCase() +
@@ -280,17 +314,6 @@ const ProductDetails = () => {
                 </div>
               )}
 
-              {/* Fixed Size Indicator */}
-              {!hasSizeOptions(product) && (
-                <div className="product-detail-option">
-                  <span className="product-detail-label">Size</span>
-                  <div className="product-detail-option-buttons">
-                    <div className="product-detail-fixed-chip">Standard Size</div>
-                  </div>
-                </div>
-              )}
-
-              {/* Crust Selection */}
               {hasCrustOptions(product) && (
                 <div className="product-detail-option">
                   <span className="product-detail-label">Select Crust</span>
@@ -298,7 +321,9 @@ const ProductDetails = () => {
                     {product.crusts.map((crustOption) => (
                       <button
                         key={crustOption}
-                        className={`product-detail-option-btn ${crust === crustOption ? "active" : ""}`}
+                        className={`product-detail-option-btn ${
+                          crust === crustOption ? "active" : ""
+                        }`}
                         onClick={() => setCrust(crustOption)}
                       >
                         {crustOption.charAt(0).toUpperCase() +
@@ -309,24 +334,6 @@ const ProductDetails = () => {
                 </div>
               )}
 
-              {/* Fixed Crust Indicator */}
-              {!hasCrustOptions(product) && (
-                <div className="product-detail-option">
-                  <span className="product-detail-label">Crust</span>
-                  <div className="product-detail-option-buttons">
-                    <div className="product-detail-fixed-chip">Regular Crust</div>
-                  </div>
-                </div>
-              )}
-
-              {/* Simple Item Message */}
-              {!hasSizeOptions(product) && !hasCrustOptions(product) && (
-                <div className="product-detail-simple-message">
-                  <p>Add this item to your cart</p>
-                </div>
-              )}
-
-              {/* Action Buttons */}
               <div className="product-detail-actions">
                 <button
                   className="product-detail-add-btn"
@@ -336,56 +343,58 @@ const ProductDetails = () => {
                   <AddShoppingCart />
                   {addingToCart
                     ? "Adding..."
-                    : `Add to Cart • ₹${getCalculatedPrice(product, size, quantity)}`}
+                    : `Add to Cart • ₹${getCalculatedPrice(
+                        product,
+                        size,
+                        quantity,
+                      )}`}
                 </button>
-                
-              </div>
-
-              {/* Features */}
-              <div className="product-detail-features">
-                <div className="product-detail-feature">
-                  <LocalShipping className="product-detail-feature-icon" />
-                  <span>Free Delivery</span>
-                </div>
-                <div className="product-detail-feature">
-                  <Security className="product-detail-feature-icon" />
-                  <span>Secure Payment</span>
-                </div>
-                <div className="product-detail-feature">
-                  <SupportAgent className="product-detail-feature-icon" />
-                  <span>24/7 Support</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Product Details Bottom Section */}
-          <div className="product-detail-details-section">
-            <h3 className="product-detail-details-title">Product Details</h3>
-            <div className="product-detail-details-grid">
-              <div className="product-detail-detail-item">
-                <span className="product-detail-detail-label">Product Name</span>
-                <span className="product-detail-detail-value">{product.name}</span>
-              </div>
-              <div className="product-detail-detail-item">
-                <span className="product-detail-detail-label">Category</span>
-                <span className="product-detail-detail-value">
-                  {product.category?.name || "Pizza"}
-                </span>
-              </div>
-              <div className="product-detail-detail-item">
-                <span className="product-detail-detail-label">Price</span>
-                <span className="product-detail-detail-value">₹{product.price}</span>
-              </div>
-              <div className="product-detail-detail-item">
-                <span className="product-detail-detail-label">Delivery Time</span>
-                <span className="product-detail-detail-value">30-45 min</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Reviews Section */}
+        {/* Features Section - Small & Compact */}
+        <div className="product-detail-features-section">
+          <div className="product-detail-features-grid">
+            <div className="product-detail-feature-card">
+              <div className="product-detail-feature-icon-wrapper">
+                <LocalShipping className="product-detail-feature-icon-large" />
+              </div>
+              <div className="product-detail-feature-info">
+                <h4 className="product-detail-feature-title">Free Delivery</h4>
+                <p className="product-detail-feature-desc">
+                  On orders over ₹499
+                </p>
+              </div>
+            </div>
+
+            <div className="product-detail-feature-card">
+              <div className="product-detail-feature-icon-wrapper">
+                <Security className="product-detail-feature-icon-large" />
+              </div>
+              <div className="product-detail-feature-info">
+                <h4 className="product-detail-feature-title">Secure Payment</h4>
+                <p className="product-detail-feature-desc">
+                  100% secure transactions
+                </p>
+              </div>
+            </div>
+
+            <div className="product-detail-feature-card">
+              <div className="product-detail-feature-icon-wrapper">
+                <AccessTime className="product-detail-feature-icon-large" />
+              </div>
+              <div className="product-detail-feature-info">
+                <h4 className="product-detail-feature-title">Fast Delivery</h4>
+                <p className="product-detail-feature-desc">
+                  30-45 min delivery
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="product-detail-reviews">
           <ReviewsSection
             key={refreshKey}
@@ -396,7 +405,45 @@ const ProductDetails = () => {
             onCloseReviewModal={() => setShowReviewModal(false)}
           />
         </div>
+
+        {/* Sticky Bottom Bar for Mobile */}
+        <div className="product-detail-sticky-bottom">
+          <div className="product-detail-sticky-content">
+            <div className="product-detail-sticky-price">
+              <span className="product-detail-sticky-price-label">
+                Total Price
+              </span>
+              <span className="product-detail-sticky-price-value">
+                ₹{getCalculatedPrice(product, size, quantity)}
+              </span>
+            </div>
+            <button
+              className="product-detail-sticky-btn"
+              onClick={handleAddToCart}
+              disabled={addingToCart}
+            >
+              <AddShoppingCart />
+              {addingToCart ? "Adding..." : "Add to Cart"}
+            </button>
+          </div>
+        </div>
       </div>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity}
+          variant="filled"
+          sx={{ width: "100%" }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 };
