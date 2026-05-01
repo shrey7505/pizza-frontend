@@ -2087,3 +2087,110 @@
     height: 95px;
   }
 }
+
+/* Toppings Styles for Modal */
+.menu-toppings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu-toppings-hint {
+  font-size: 12px;
+  color: #f59e0b;
+  background: #fef3c7;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.menu-toppings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.menu-topping-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.menu-topping-btn:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.menu-topping-btn.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+}
+
+.menu-topping-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-topping-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+.menu-topping-price {
+  font-size: 11px;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.menu-topping-check {
+  color: #10b981;
+  font-size: 18px;
+}
+
+.menu-selected-toppings {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f0fdf4;
+  border-radius: 12px;
+  border: 1px solid #bbf7d0;
+}
+
+.menu-selected-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #15803d;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.menu-selected-toppings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu-selected-topping {
+  background: #dcfce7;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  color: #15803d;
+  font-weight: 500;
+}

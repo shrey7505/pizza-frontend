@@ -10,6 +10,7 @@ import {
   Security,
   AccessTime,
   LocalPizza,
+  CheckCircle,
 } from "@mui/icons-material";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -22,11 +23,13 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [product, setProduct] = useState(null);
+  const [allToppings, setAllToppings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [size, setSize] = useState("medium");
-  const [crust, setCrust] = useState("thick");
+  const [size, setSize] = useState(null);
+  const [crust, setCrust] = useState(null);
+  const [selectedToppings, setSelectedToppings] = useState([]);
   const [addingToCart, setAddingToCart] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [showReviewModal, setShowReviewModal] = useState(false);
@@ -51,30 +54,52 @@ const ProductDetails = () => {
   }, [location]);
 
   const hasSizeOptions = (product) => {
-    return (
-      product?.sizes && Array.isArray(product.sizes) && product.sizes.length > 0
-    );
+    return product?.hasSizes && product?.sizes && product.sizes.length > 0;
   };
 
   const hasCrustOptions = (product) => {
+    return product?.hasCrusts && product?.crusts && product.crusts.length > 0;
+  };
+
+  const hasToppingOptions = (product) => {
     return (
-      product?.crusts &&
-      Array.isArray(product.crusts) &&
-      product.crusts.length > 0
+      product?.hasToppings &&
+      product?.availableToppings &&
+      product.availableToppings.length > 0
     );
   };
 
-  const getCalculatedPrice = (product, selectedSize, selectedQuantity) => {
-    let basePrice = product?.price || 0;
+  const getCalculatedPrice = () => {
+    if (!product) return 0;
 
-    if (hasSizeOptions(product)) {
-      const sizeOption = product.sizes.find((s) => s.name === selectedSize);
+    let basePrice = product.price || 0;
+
+    // Add size price
+    if (hasSizeOptions(product) && size) {
+      const sizeOption = product.sizes.find((s) => s.name === size);
       if (sizeOption) {
         basePrice = sizeOption.price;
       }
     }
 
-    return basePrice * selectedQuantity;
+    // Add crust extra price
+    let crustPrice = 0;
+    if (hasCrustOptions(product) && crust) {
+      const crustOption = product.crusts.find((c) => (c.name || c) === crust);
+      if (crustOption && crustOption.price) {
+        crustPrice = crustOption.price;
+      }
+    }
+
+    // Add toppings prices
+    let toppingsPrice = 0;
+    if (hasToppingOptions(product)) {
+      selectedToppings.forEach((topping) => {
+        toppingsPrice += topping.price;
+      });
+    }
+
+    return (basePrice + crustPrice + toppingsPrice) * quantity;
   };
 
   const getDescriptionPreview = (description) => {
@@ -86,6 +111,7 @@ const ProductDetails = () => {
 
   useEffect(() => {
     fetchProduct();
+    fetchToppings();
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -97,20 +123,57 @@ const ProductDetails = () => {
       const data = await response.json();
       if (data.success) {
         setProduct(data.data);
+
+        // Set default size
         if (hasSizeOptions(data.data) && data.data.sizes.length > 0) {
           setSize(data.data.sizes[0].name);
         }
+
+        // Set default crust
         if (hasCrustOptions(data.data) && data.data.crusts.length > 0) {
-          setCrust(data.data.crusts[0]);
+          setCrust(data.data.crusts[0].name || data.data.crusts[0]);
         }
+
         setQuantity(1);
+        setSelectedToppings([]);
       } else {
         setError("Product not found");
       }
     } catch (error) {
+      console.error("Fetch product error:", error);
       setError("Error fetching product");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchToppings = async () => {
+    try {
+      const response = await fetch(`${API_URL}/toppings`);
+      const data = await response.json();
+      if (data.success) {
+        setAllToppings(data.data);
+      }
+    } catch (error) {
+      console.error("Error fetching toppings:", error);
+    }
+  };
+
+  const handleToppingToggle = (topping) => {
+    if (selectedToppings.find((t) => t._id === topping._id)) {
+      setSelectedToppings(
+        selectedToppings.filter((t) => t._id !== topping._id),
+      );
+    } else {
+      if (selectedToppings.length < (product?.maxToppings || 5)) {
+        setSelectedToppings([...selectedToppings, topping]);
+      } else {
+        setSnackbar({
+          open: true,
+          message: `Maximum ${product?.maxToppings || 5} toppings allowed`,
+          severity: "warning",
+        });
+      }
     }
   };
 
@@ -126,25 +189,26 @@ const ProductDetails = () => {
 
     setAddingToCart(true);
 
-    let finalSize = null;
-    let finalCrust = null;
+    // Format toppings correctly
+    const toppingsToSend = selectedToppings.map((topping) => ({
+      _id: topping._id,
+      name: topping.displayName || topping.name,
+      price: topping.price,
+    }));
 
-    if (hasSizeOptions(product)) {
-      finalSize = size;
-    }
+    console.log("=== SENDING TO CART ===");
+    console.log("Toppings being sent:", toppingsToSend);
 
-    if (hasCrustOptions(product)) {
-      finalCrust = crust;
-    }
-
+    // ✅ Call with 5 parameters
     const result = await addToCart(
       product._id,
       quantity,
-      finalSize || "regular",
-      finalCrust || "none",
+      size || "regular",
+      crust || "none",
+      toppingsToSend, // 5th parameter
     );
 
-    if (result.success) {
+    if (result && result.success) {
       setSnackbar({
         open: true,
         message: `${product.name} added to cart successfully!`,
@@ -153,7 +217,7 @@ const ProductDetails = () => {
     } else {
       setSnackbar({
         open: true,
-        message: result.message || "Error adding to cart",
+        message: result?.message || "Error adding to cart",
         severity: "error",
       });
     }
@@ -163,6 +227,13 @@ const ProductDetails = () => {
   const handleReviewSubmitted = () => {
     fetchProduct();
     setRefreshKey((prev) => prev + 1);
+  };
+
+  // Get available toppings for this product
+  const getProductToppings = () => {
+    if (!product || !hasToppingOptions(product)) return [];
+    const toppingIds = product.availableToppings.map((t) => t._id || t);
+    return allToppings.filter((t) => toppingIds.includes(t._id));
   };
 
   if (loading) {
@@ -179,10 +250,12 @@ const ProductDetails = () => {
         <div className="product-detail-error-alert">
           {error || "Product not found"}
         </div>
-        
       </div>
     );
   }
+
+  const productToppings = getProductToppings();
+  const totalPrice = getCalculatedPrice();
 
   return (
     <div className="product-detail-container">
@@ -190,8 +263,6 @@ const ProductDetails = () => {
       <div className="product-detail-bg-circle-2"></div>
 
       <div className="product-detail-main">
-       
-
         <div className="product-detail-card">
           <div className="product-detail-row">
             {/* Left Column - Image */}
@@ -219,9 +290,8 @@ const ProductDetails = () => {
               </div>
             </div>
 
-            {/* Right Column - Content with Badge on Right Side */}
+            {/* Right Column - Content */}
             <div className="product-detail-content">
-              {/* Category Badge - Right aligned above title */}
               <div className="product-detail-category-badge-wrapper">
                 <div className="product-detail-category-badge">
                   <span className="product-detail-category-badge-text">
@@ -245,9 +315,7 @@ const ProductDetails = () => {
                 </span>
               </div>
 
-              <div className="product-detail-price">
-                ₹{getCalculatedPrice(product, size, quantity)}
-              </div>
+              <div className="product-detail-price">₹{totalPrice}</div>
 
               <div className="product-detail-description">
                 <p className="product-detail-description-text">
@@ -291,6 +359,7 @@ const ProductDetails = () => {
                 </div>
               </div>
 
+              {/* Size Selection */}
               {hasSizeOptions(product) && (
                 <div className="product-detail-option">
                   <span className="product-detail-label">Select Size</span>
@@ -314,23 +383,101 @@ const ProductDetails = () => {
                 </div>
               )}
 
+              {/* Crust Selection */}
               {hasCrustOptions(product) && (
                 <div className="product-detail-option">
                   <span className="product-detail-label">Select Crust</span>
                   <div className="product-detail-option-buttons">
                     {product.crusts.map((crustOption) => (
                       <button
-                        key={crustOption}
+                        key={crustOption.name || crustOption}
                         className={`product-detail-option-btn ${
-                          crust === crustOption ? "active" : ""
+                          crust === (crustOption.name || crustOption)
+                            ? "active"
+                            : ""
                         }`}
-                        onClick={() => setCrust(crustOption)}
+                        onClick={() =>
+                          setCrust(crustOption.name || crustOption)
+                        }
                       >
-                        {crustOption.charAt(0).toUpperCase() +
-                          crustOption.slice(1)}
+                        {(
+                          crustOption.displayName ||
+                          crustOption.name ||
+                          crustOption
+                        )
+                          .charAt(0)
+                          .toUpperCase() +
+                          (
+                            crustOption.displayName ||
+                            crustOption.name ||
+                            crustOption
+                          ).slice(1)}
+                        {crustOption.price > 0 && (
+                          <span className="product-detail-option-price">
+                            +₹{crustOption.price}
+                          </span>
+                        )}
                       </button>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {/* Toppings Selection */}
+              {hasToppingOptions(product) && productToppings.length > 0 && (
+                <div className="product-detail-option">
+                  <div className="product-detail-toppings-header">
+                    <span className="product-detail-label">
+                      Add Toppings (Max {product.maxToppings || 5})
+                    </span>
+                    <span className="product-detail-toppings-hint">
+                      Select up to {product.maxToppings || 5} toppings
+                    </span>
+                  </div>
+                  <div className="product-detail-toppings-grid">
+                    {productToppings.map((topping) => (
+                      <button
+                        key={topping._id}
+                        className={`product-detail-topping-btn ${
+                          selectedToppings.find((t) => t._id === topping._id)
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={() => handleToppingToggle(topping)}
+                      >
+                        <div className="product-detail-topping-info">
+                          <span className="product-detail-topping-name">
+                            {topping.displayName || topping.name}
+                          </span>
+                          <span className="product-detail-topping-price">
+                            +₹{topping.price}
+                          </span>
+                        </div>
+                        {selectedToppings.find(
+                          (t) => t._id === topping._id,
+                        ) && (
+                          <CheckCircle className="product-detail-topping-check" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                  {selectedToppings.length > 0 && (
+                    <div className="product-detail-selected-toppings">
+                      <span className="product-detail-selected-label">
+                        Selected Toppings:
+                      </span>
+                      <div className="product-detail-selected-toppings-list">
+                        {selectedToppings.map((t) => (
+                          <span
+                            key={t._id}
+                            className="product-detail-selected-topping"
+                          >
+                            {t.displayName || t.name} (+₹{t.price})
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -341,20 +488,14 @@ const ProductDetails = () => {
                   disabled={addingToCart}
                 >
                   <AddShoppingCart />
-                  {addingToCart
-                    ? "Adding..."
-                    : `Add to Cart • ₹${getCalculatedPrice(
-                        product,
-                        size,
-                        quantity,
-                      )}`}
+                  {addingToCart ? "Adding..." : `Add to Cart • ₹${totalPrice}`}
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Features Section - Small & Compact */}
+        {/* Features Section */}
         <div className="product-detail-features-section">
           <div className="product-detail-features-grid">
             <div className="product-detail-feature-card">
@@ -414,7 +555,7 @@ const ProductDetails = () => {
                 Total Price
               </span>
               <span className="product-detail-sticky-price-value">
-                ₹{getCalculatedPrice(product, size, quantity)}
+                ₹{totalPrice}
               </span>
             </div>
             <button

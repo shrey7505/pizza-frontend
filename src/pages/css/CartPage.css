@@ -1252,3 +1252,44 @@
     font-size: 0.8rem;
   }
 }
+/* Toppings Styles */
+.cart-product-details {
+  flex: 1;
+}
+
+.cart-item-toppings {
+  margin-top: 6px;
+}
+
+.cart-toppings-label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cart-toppings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cart-topping-badge {
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Mobile card toppings */
+.cart-item-name-wrap .cart-item-toppings {
+  margin-top: 6px;
+}
+
+.cart-item-name-wrap .cart-topping-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+}

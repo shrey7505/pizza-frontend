@@ -434,38 +434,101 @@ const Checkout = () => {
     if (activeStep > 0) setActiveStep((s) => s - 1);
   };
 
-  const prepareOrderData = () => ({
-    items: cart.items.map((item) => ({
-      productId: item.product?._id || item.product,
-      name: item.name,
-      price: item.price,
-      quantity: item.quantity,
-      size:
-        item.size && item.size !== "none" && item.size !== "regular"
-          ? item.size
+  // ✅ FIXED: prepareOrderData now includes taxAmount and correct total
+  // ✅ COMPLETE FIXED VERSION - Replace your existing prepareOrderData
+  const prepareOrderData = () => {
+    const finalTotal =
+      totalAmount + taxAmount + deliveryCharge - discountAmount;
+
+    // Process each cart item with full customization details
+    const processedItems = cart.items.map((item) => {
+      // Get toppings from cart item
+      const cartToppings = item.selectedToppings || [];
+
+      // Format toppings for order
+      const formattedToppings = cartToppings.map((topping) => ({
+        toppingId: topping.toppingId || topping._id,
+        name: topping.name,
+        price: topping.price,
+      }));
+
+      // Determine if item has customizations
+      const hasSize =
+        item.size && item.size !== "none" && item.size !== "regular";
+      const hasCrust = item.crust && item.crust !== "none";
+      const hasToppings = formattedToppings.length > 0;
+
+      return {
+        productId: item.product?._id || item.product,
+        name: item.name,
+        basePrice: item.price,
+        quantity: item.quantity,
+
+        // Size information
+        hasSizes: hasSize,
+        selectedSize: hasSize
+          ? {
+              name: item.size,
+              price: item.price, // Price already includes size
+            }
           : null,
-      crust: item.crust && item.crust !== "none" ? item.crust : null,
-      totalPrice: item.totalPrice,
-    })),
-    subtotal: totalAmount,
-    deliveryFee: deliveryCharge,
-    appliedPromoCode: appliedPromo?.code || null,
-    discountAmount,
-    deliveryDetails: {
-      fullName: deliveryDetails.fullName,
-      phone: deliveryDetails.phone,
-      address: deliveryOption === "delivery" ? deliveryDetails.address : null,
-      city: deliveryOption === "delivery" ? deliveryDetails.city : null,
-      pincode: deliveryOption === "delivery" ? deliveryDetails.pincode : null,
-      landmark: deliveryOption === "delivery" ? deliveryDetails.landmark : null,
-      lat: deliveryDetails.lat || null,
-      lng: deliveryDetails.lng || null,
-      deliveryOption,
-      deliveryTime,
-    },
-    paymentMethod: paymentMethod === "razorpay" ? "razorpay" : "cod",
-    specialInstructions,
-  });
+
+        // Crust information
+        hasCrusts: hasCrust,
+        selectedCrust: hasCrust
+          ? {
+              name: item.crust,
+              price: 0,
+            }
+          : null,
+
+        // Toppings information
+        hasToppings: hasToppings,
+        selectedToppings: formattedToppings,
+
+        // Total price for this item
+        totalPrice: item.totalPrice,
+
+        // Legacy fields for backward compatibility
+        price: item.price,
+        size: item.size || null,
+        crust: item.crust || null,
+      };
+    });
+
+    // Log the data being sent
+    console.log("=== PREPARING ORDER DATA ===");
+    console.log(
+      "Processed Items with Toppings:",
+      JSON.stringify(processedItems, null, 2),
+    );
+
+    return {
+      items: processedItems,
+      subtotal: totalAmount,
+      deliveryFee: deliveryCharge,
+      appliedPromoCode: appliedPromo?.code || null,
+      discountAmount: discountAmount,
+      taxAmount: taxAmount,
+      gstAmount: taxAmount,
+      totalAmount: finalTotal,
+      deliveryDetails: {
+        fullName: deliveryDetails.fullName,
+        phone: deliveryDetails.phone,
+        address: deliveryOption === "delivery" ? deliveryDetails.address : null,
+        city: deliveryOption === "delivery" ? deliveryDetails.city : null,
+        pincode: deliveryOption === "delivery" ? deliveryDetails.pincode : null,
+        landmark:
+          deliveryOption === "delivery" ? deliveryDetails.landmark : null,
+        lat: deliveryDetails.lat || null,
+        lng: deliveryDetails.lng || null,
+        deliveryOption,
+        deliveryTime,
+      },
+      paymentMethod: paymentMethod === "razorpay" ? "razorpay" : "cod",
+      specialInstructions,
+    };
+  };
 
   const placeOrderCOD = async () => {
     if (!validateMinOrder()) return;
@@ -473,13 +536,22 @@ const Checkout = () => {
     setError("");
     try {
       await saveAddressToDatabase();
+      const orderData = prepareOrderData();
+
+      console.log("=== COD Order Data ===");
+      console.log("Subtotal:", orderData.subtotal);
+      console.log("Tax Amount:", orderData.taxAmount);
+      console.log("Delivery Fee:", orderData.deliveryFee);
+      console.log("Discount:", orderData.discountAmount);
+      console.log("Total Amount:", orderData.totalAmount);
+
       const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(prepareOrderData()),
+        body: JSON.stringify(orderData),
       });
       const data = await response.json();
       if (data.success) {
@@ -492,7 +564,8 @@ const Checkout = () => {
       } else {
         setError(data.message || "Failed to place order");
       }
-    } catch {
+    } catch (err) {
+      console.error("COD order error:", err);
       setError("Failed to place order. Please try again.");
     } finally {
       setLoading(false);
@@ -509,13 +582,22 @@ const Checkout = () => {
       const now = new Date();
       const pad = (n) => String(n).padStart(2, "0");
       const orderId = `ORD${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+
+      console.log("=== Razorpay Order Data ===");
+      console.log("Subtotal:", orderData.subtotal);
+      console.log("Tax Amount:", orderData.taxAmount);
+      console.log("Delivery Fee:", orderData.deliveryFee);
+      console.log("Discount:", orderData.discountAmount);
+      console.log("Total Amount:", orderData.totalAmount);
+
       setRazorpayOrderData({
         ...orderData,
         orderId,
         customerEmail: user?.email,
       });
       setShowRazorpay(true);
-    } catch {
+    } catch (err) {
+      console.error("Razorpay preparation error:", err);
       setError("Failed to prepare payment. Please try again.");
     } finally {
       setLoading(false);
@@ -537,7 +619,8 @@ const Checkout = () => {
         setDiscountAmount(0);
         setTimeout(() => clearCart(), 2000);
       }
-    } catch {
+    } catch (err) {
+      console.error("Razorpay success error:", err);
       setError("Payment successful but order fetch failed");
     }
   };
@@ -1119,7 +1202,7 @@ const Checkout = () => {
                 )}
                 {taxAmount > 0 && (
                   <div className="ck-summary-row">
-                    <span>Tax ({shopSettings.taxPercentage}%)</span>
+                    <span>GST ({shopSettings.taxPercentage}%)</span>
                     <span>₹{taxAmount.toFixed(2)}</span>
                   </div>
                 )}

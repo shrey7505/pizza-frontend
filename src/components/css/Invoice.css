@@ -617,3 +617,52 @@
     font-size: 0.6rem;
   }
 }
+
+/* Invoice Toppings Styles */
+.invoice-item-cell {
+  padding: 12px 8px !important;
+}
+
+.invoice-item-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.invoice-item-detail {
+  font-size: 12px;
+  color: #666;
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.invoice-item-toppings {
+  margin-top: 8px;
+}
+
+.invoice-toppings-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d97706;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.invoice-toppings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.invoice-topping-badge {
+  font-size: 11px;
+  background: #fef3c7;
+  color: #d97706;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: inline-block;
+}

@@ -13,33 +13,18 @@ import "./css/CartPage.css";
 
 // Food icons that float in the background
 const FOOD_ICONS = [
-  "🍕",
-  "🥤",
-  "🍔",
-  "🍟",
-  "🍩",
-  "🌮",
-  "🧁",
-  "🍦",
-  "🥪",
-  "🍿",
-  "🍫",
-  "🧆",
-  "🥗",
-  "🍜",
+  "🍕", "🥤", "🍔", "🍟", "🍩", "🌮", "🧁", "🍦", "🥪", "🍿", "🍫", "🧆", "🥗", "🍜",
 ];
 
 const CartPage = () => {
-  const { cart, updateCartItem, removeCartItem, totalAmount, clearCart } =
-    useCart();
+  const { cart, updateCartItem, removeCartItem, totalAmount, clearCart } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   
-  // Snackbar state
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: "",
-    type: "success", // success, error, warning, info
+    type: "success",
   });
 
   const handleQuantityChange = async (itemId, currentQuantity, change) => {
@@ -68,7 +53,6 @@ const CartPage = () => {
 
   const showSnackbar = (message, type = "success") => {
     setSnackbar({ open: true, message, type });
-    // Auto hide after 3 seconds
     setTimeout(() => {
       setSnackbar((prev) => ({ ...prev, open: false }));
     }, 3000);
@@ -78,35 +62,48 @@ const CartPage = () => {
     setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
-  /* ── Shared floating background ── */
+  // Helper to display toppings
+  const getToppingsDisplay = (item) => {
+    if (!item.selectedToppings || item.selectedToppings.length === 0) return null;
+    return (
+      <div className="cart-item-toppings">
+        <span className="cart-toppings-label">Toppings:</span>
+        <div className="cart-toppings-list">
+          {item.selectedToppings.map((topping, idx) => (
+            <span key={idx} className="cart-topping-badge">
+              {topping.name} (+₹{topping.price})
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // Get total price including crust and toppings
+  const getItemTotal = (item) => {
+    return item.totalPrice;
+  };
+
   const FoodBackground = () => (
     <>
       <div className="cart-bg-circle-1"></div>
       <div className="cart-bg-circle-2"></div>
       <div className="cart-food-icons" aria-hidden="true">
         {FOOD_ICONS.map((icon, i) => (
-          <span key={i} className="cart-food-icon">
-            {icon}
-          </span>
+          <span key={i} className="cart-food-icon">{icon}</span>
         ))}
       </div>
     </>
   );
 
-  /* ── Not logged in ── */
   if (!user) {
     return (
       <div className="cart-container">
         <FoodBackground />
         <div className="cart-main">
           <div className="cart-login-alert">
-            <div className="cart-login-message">
-              Please login to view your cart
-            </div>
-            <button
-              className="cart-login-btn"
-              onClick={() => navigate("/login")}
-            >
+            <div className="cart-login-message">Please login to view your cart</div>
+            <button className="cart-login-btn" onClick={() => navigate("/login")}>
               Go to Login
             </button>
           </div>
@@ -115,7 +112,6 @@ const CartPage = () => {
     );
   }
 
-  /* ── Empty cart ── */
   if (cart.items?.length === 0) {
     return (
       <div className="cart-container">
@@ -125,10 +121,7 @@ const CartPage = () => {
             <div className="cart-empty-icon">🛒</div>
             <h2>Your cart is empty</h2>
             <p>Looks like you haven't added any items yet.</p>
-            <button
-              className="cart-browse-btn"
-              onClick={() => navigate("/menu")}
-            >
+            <button className="cart-browse-btn" onClick={() => navigate("/menu")}>
               Browse Menu
             </button>
           </div>
@@ -142,12 +135,8 @@ const CartPage = () => {
       <FoodBackground />
 
       <div className="cart-main">
-        {/* ── Header ── */}
         <div className="cart-header">
-          <button
-            className="cart-continue-btn"
-            onClick={() => navigate("/menu")}
-          >
+          <button className="cart-continue-btn" onClick={() => navigate("/menu")}>
             <ArrowBackIcon fontSize="small" /> Continue Shopping
           </button>
           <h1 className="cart-title">Your Cart</h1>
@@ -156,25 +145,23 @@ const CartPage = () => {
           </button>
         </div>
 
-        {/* ── Grid ── */}
         <div className="cart-grid">
-          {/* Items column */}
           <div className="cart-items-section">
             {/* DESKTOP TABLE */}
             <div className="cart-table-wrapper">
               <table className="cart-table">
                 <colgroup>
-                  <col />
-                  <col />
-                  <col />
-                  <col />
-                  <col />
+                  <col style={{ width: "35%" }} />
+                  <col style={{ width: "15%" }} />
+                  <col style={{ width: "15%" }} />
+                  <col style={{ width: "20%" }} />
+                  <col style={{ width: "15%" }} />
                 </colgroup>
                 <thead>
                   <tr>
                     <th>Product</th>
                     <th className="cart-text-center">Quantity</th>
-                    <th className="cart-text-right">Price</th>
+                    <th className="cart-text-right">Unit Price</th>
                     <th className="cart-text-right">Total</th>
                     <th className="cart-text-center">Action</th>
                   </tr>
@@ -185,11 +172,12 @@ const CartPage = () => {
                       <td>
                         <div className="cart-product-info">
                           <div className="cart-product-emoji">🍕</div>
-                          <div>
+                          <div className="cart-product-details">
                             <div className="cart-product-name">{item.name}</div>
                             <div className="cart-product-variant">
                               Size: {item.size} | Crust: {item.crust}
                             </div>
+                            {getToppingsDisplay(item)}
                           </div>
                         </div>
                       </td>
@@ -197,20 +185,14 @@ const CartPage = () => {
                         <div className="cart-quantity-controls">
                           <button
                             className="cart-qty-btn"
-                            onClick={() =>
-                              handleQuantityChange(item._id, item.quantity, -1)
-                            }
+                            onClick={() => handleQuantityChange(item._id, item.quantity, -1)}
                           >
                             <RemoveIcon fontSize="small" />
                           </button>
-                          <span className="cart-qty-value">
-                            {item.quantity}
-                          </span>
+                          <span className="cart-qty-value">{item.quantity}</span>
                           <button
                             className="cart-qty-btn"
-                            onClick={() =>
-                              handleQuantityChange(item._id, item.quantity, 1)
-                            }
+                            onClick={() => handleQuantityChange(item._id, item.quantity, 1)}
                           >
                             <AddIcon fontSize="small" />
                           </button>
@@ -218,9 +200,7 @@ const CartPage = () => {
                       </td>
                       <td className="cart-text-right">₹{item.price}</td>
                       <td className="cart-text-right">
-                        <span className="cart-item-total">
-                          ₹{item.totalPrice}
-                        </span>
+                        <span className="cart-item-total">₹{getItemTotal(item)}</span>
                       </td>
                       <td className="cart-text-center">
                         <button
@@ -247,34 +227,27 @@ const CartPage = () => {
                       <div className="cart-item-variant">
                         Size: {item.size} | Crust: {item.crust}
                       </div>
+                      {getToppingsDisplay(item)}
                     </div>
                   </div>
 
                   <div className="cart-item-price-row">
-                    <span className="cart-item-unit-price">
-                      ₹{item.price} each
-                    </span>
-                    <span className="cart-item-total-mobile">
-                      Total: ₹{item.totalPrice}
-                    </span>
+                    <span className="cart-item-unit-price">₹{item.price} each</span>
+                    <span className="cart-item-total-mobile">Total: ₹{getItemTotal(item)}</span>
                   </div>
 
                   <div className="cart-item-actions">
                     <div className="cart-quantity-controls">
                       <button
                         className="cart-qty-btn"
-                        onClick={() =>
-                          handleQuantityChange(item._id, item.quantity, -1)
-                        }
+                        onClick={() => handleQuantityChange(item._id, item.quantity, -1)}
                       >
                         <RemoveIcon fontSize="small" />
                       </button>
                       <span className="cart-qty-value">{item.quantity}</span>
                       <button
                         className="cart-qty-btn"
-                        onClick={() =>
-                          handleQuantityChange(item._id, item.quantity, 1)
-                        }
+                        onClick={() => handleQuantityChange(item._id, item.quantity, 1)}
                       >
                         <AddIcon fontSize="small" />
                       </button>
@@ -290,19 +263,14 @@ const CartPage = () => {
               ))}
             </div>
           </div>
-          {/* end cart-items-section */}
 
-          {/* Order Summary */}
           <div className="cart-summary-section">
             <div className="cart-summary-card">
               <h3>Order Summary</h3>
               <div className="cart-summary-divider"></div>
 
               <div className="cart-summary-row">
-                <span>
-                  Subtotal ({cart.items.length} item
-                  {cart.items.length !== 1 ? "s" : ""})
-                </span>
+                <span>Subtotal ({cart.items.length} item{cart.items.length !== 1 ? "s" : ""})</span>
                 <span>₹{totalAmount}</span>
               </div>
               <div className="cart-summary-row">
@@ -317,25 +285,17 @@ const CartPage = () => {
                 <span className="cart-total-amount">₹{totalAmount}</span>
               </div>
 
-              <button
-                className="cart-checkout-btn"
-                onClick={() => navigate("/checkout")}
-              >
+              <button className="cart-checkout-btn" onClick={() => navigate("/checkout")}>
                 Proceed to Checkout
               </button>
-              <button
-                className="cart-add-more-btn"
-                onClick={() => navigate("/menu")}
-              >
+              <button className="cart-add-more-btn" onClick={() => navigate("/menu")}>
                 Add More Items
               </button>
             </div>
           </div>
         </div>
-        {/* end cart-grid */}
       </div>
 
-      {/* Snackbar Notification */}
       {snackbar.open && (
         <div className={`cart-snackbar cart-snackbar-${snackbar.type}`}>
           <div className="cart-snackbar-content">

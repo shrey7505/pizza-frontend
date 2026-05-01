@@ -1069,3 +1069,233 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Add these styles to your existing AdminOrders.css */
+
+/* Price Breakdown Styles */
+.ao-price-breakdown {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.ao-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.ao-price-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.ao-price-value {
+  color: #333;
+  font-weight: 600;
+}
+
+.ao-price-discount {
+  color: #e53935;
+}
+
+.ao-price-discount .ao-price-value {
+  color: #e53935;
+}
+
+.ao-price-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 12px 0;
+}
+
+.ao-price-total {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.ao-price-total .ao-price-label {
+  color: #d32f2f;
+  font-size: 16px;
+}
+
+.ao-price-total .ao-price-value {
+  color: #d32f2f;
+  font-size: 20px;
+}
+
+/* Payment Status Styles */
+.ao-payment-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ao-paid {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.ao-pending {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+/* Timeline Styles */
+.ao-timeline {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ao-timeline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-left: 3px solid #4caf50;
+  padding-left: 16px;
+  margin-left: 8px;
+}
+
+.ao-timeline-status {
+  font-weight: 600;
+  color: #333;
+}
+
+.ao-timeline-date {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Order Item Improvements */
+.ao-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ao-item-left {
+  flex: 1;
+}
+
+.ao-item-name {
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ao-item-meta {
+  font-size: 12px;
+  color: #999;
+}
+
+.ao-item-right {
+  text-align: right;
+}
+
+.ao-item-qty {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.ao-item-price {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.ao-item-total {
+  display: block;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Toppings Highlight Styles for Admin */
+.ao-item-name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ao-item-details-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ao-item-detail-badge {
+  font-size: 11px;
+  background: #e0e7ff;
+  color: #4338ca;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.ao-item-toppings-section {
+  margin-top: 10px;
+  padding: 10px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-radius: 12px;
+  border-left: 4px solid #f59e0b;
+}
+
+.ao-toppings-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ao-toppings-icon {
+  font-size: 16px;
+  color: #f59e0b;
+}
+
+.ao-toppings-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d97706;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ao-toppings-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ao-topping-badge {
+  font-size: 12px;
+  background: #ffffff;
+  color: #d97706;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #fed7aa;
+}
+
+.ao-topping-badge:hover {
+  background: #fef3c7;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}

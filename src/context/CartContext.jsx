@@ -73,27 +73,21 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  // ✅ Fixed addToCart - includes product image
+  // ✅ FIXED: Add selectedToppings parameter (5th parameter)
   const addToCart = async (
     productId,
     quantity = 1,
     size = "medium",
     crust = "thick",
+    selectedToppings = []  // ✅ ADD THIS PARAMETER
   ) => {
     try {
-      console.log("Adding to cart:", { productId, quantity, size, crust });
-
-      // First fetch product details to get image
-      const productResponse = await axios.get(
-        `${API_URL}/products/${productId}`,
-      );
-      const product = productResponse.data.data;
-
-      console.log("Product details:", {
-        name: product.name,
-        price: product.price,
-        image: product.image,
-      });
+      console.log("=== ADDING TO CART FROM CONTEXT ===");
+      console.log("Product ID:", productId);
+      console.log("Quantity:", quantity);
+      console.log("Size:", size);
+      console.log("Crust:", crust);
+      console.log("Selected Toppings:", JSON.stringify(selectedToppings, null, 2));
 
       const response = await axios.post(
         `${API_URL}/cart`,
@@ -102,6 +96,7 @@ export const CartProvider = ({ children }) => {
           quantity,
           size,
           crust,
+          selectedToppings,  // ✅ SEND TOPPINGS TO BACKEND
         },
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -111,6 +106,7 @@ export const CartProvider = ({ children }) => {
       return { success: true, message: response.data.message };
     } catch (error) {
       console.error("Error adding to cart:", error);
+      console.error("Error response:", error.response?.data);
       return {
         success: false,
         message: error.response?.data?.message || "Error adding to cart",

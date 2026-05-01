@@ -120,9 +120,43 @@ const Invoice = ({ order, onClose }) => {
   };
 
   const calculateGST = () => {
-    const taxPercentage = settings?.taxPercentage || 0;
+    const taxPercentage = parseFloat(settings?.taxPercentage) || 0;
     const gstAmount = (order.subtotal * taxPercentage) / 100;
     return Math.round(gstAmount);
+  };
+
+  // Helper function to get toppings display
+  const getToppingsDisplay = (item) => {
+    // Check for selectedToppings in the new structure
+    if (item.selectedToppings && item.selectedToppings.length > 0) {
+      return item.selectedToppings.map(topping => (
+        <span key={topping._id || topping.name} className="invoice-topping-badge">
+          {topping.name} (+₹{topping.price})
+        </span>
+      ));
+    }
+    return null;
+  };
+
+  // Get item details including size, crust, and toppings
+  const getItemDetails = (item) => {
+    const details = [];
+    
+    // Check for size in new structure
+    if (item.selectedSize?.name) {
+      details.push(`Size: ${item.selectedSize.name}`);
+    } else if (item.size && item.size !== "none" && item.size !== "regular") {
+      details.push(`Size: ${item.size}`);
+    }
+    
+    // Check for crust in new structure
+    if (item.selectedCrust?.name) {
+      details.push(`Crust: ${item.selectedCrust.name}`);
+    } else if (item.crust && item.crust !== "none") {
+      details.push(`Crust: ${item.crust}`);
+    }
+    
+    return details;
   };
 
   if (loading) {
@@ -134,7 +168,7 @@ const Invoice = ({ order, onClose }) => {
   }
 
   const shop = settings || getDefaultSettings();
-  const taxPercentage = shop.taxPercentage || 5;
+  const taxPercentage = parseFloat(shop.taxPercentage) || 5;
   const gstAmount = calculateGST();
 
   return (
@@ -241,23 +275,39 @@ const Invoice = ({ order, onClose }) => {
               </tr>
             </thead>
             <tbody>
-              {order.items.map((item, index) => (
-                <tr key={index}>
-                  <td>{index + 1}</td>
-                  <td>
-                    <strong>{item.name}</strong>
-                    {(item.size && item.size !== "none" && item.size !== "regular") && (
-                      <span className="invoice-item-detail">Size: {item.size}</span>
-                    )}
-                    {(item.crust && item.crust !== "none") && (
-                      <span className="invoice-item-detail">Crust: {item.crust}</span>
-                    )}
-                  </td>
-                  <td className="invoice-text-center">{item.quantity}</td>
-                  <td className="invoice-text-right">₹{item.price}</td>
-                  <td className="invoice-text-right invoice-bold">₹{item.totalPrice}</td>
-                </tr>
-              ))}
+              {order.items.map((item, index) => {
+                const itemDetails = getItemDetails(item);
+                const toppings = getToppingsDisplay(item);
+                
+                return (
+                  <tr key={index}>
+                    <td>{index + 1}</td>
+                    <td className="invoice-item-cell">
+                      <strong>{item.name}</strong>
+                      {itemDetails.length > 0 && (
+                        <div className="invoice-item-details">
+                          {itemDetails.map((detail, i) => (
+                            <span key={i} className="invoice-item-detail">
+                              {detail}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {toppings && (
+                        <div className="invoice-item-toppings">
+                          <span className="invoice-toppings-label">Toppings:</span>
+                          <div className="invoice-toppings-list">
+                            {toppings}
+                          </div>
+                        </div>
+                      )}
+                    </td>
+                    <td className="invoice-text-center">{item.quantity}</td>
+                    <td className="invoice-text-right">₹{item.price || item.basePrice}</td>
+                    <td className="invoice-text-right invoice-bold">₹{item.totalPrice}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

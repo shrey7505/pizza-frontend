@@ -5,16 +5,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { X, Plus, Minus, ShoppingBag, Trash2 } from "lucide-react";
 import "./css/Cart.css";
 
-// Food icons that float in the drawer background
 const DRAWER_ICONS = ["🍕", "🥤", "🍔", "🍟", "🍩", "🌮", "🧁", "🍦"];
 
 const Cart = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
-  const { cart, updateCartItem, removeCartItem, totalAmount, clearCart } = useCart();
+  const { cart, updateCartItem, removeCartItem, totalAmount, clearCart } =
+    useCart();
   const { user } = useAuth();
   const [updating, setUpdating] = useState(false);
 
-  // Prevent body scroll when cart is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -57,6 +56,24 @@ const Cart = ({ isOpen, onClose }) => {
     navigate("/checkout");
   };
 
+  // Helper to display toppings
+  const getToppingsDisplay = (item) => {
+    if (!item.selectedToppings || item.selectedToppings.length === 0)
+      return null;
+    return (
+      <div className="cart-item-toppings">
+        <span className="cart-toppings-label">Toppings:</span>
+        <div className="cart-toppings-list">
+          {item.selectedToppings.map((topping, idx) => (
+            <span key={idx} className="cart-topping-badge">
+              {topping.name} (+₹{topping.price})
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -64,21 +81,22 @@ const Cart = ({ isOpen, onClose }) => {
       <div className="cart-backdrop" onClick={onClose}></div>
 
       <div className="cart-drawer">
-
-        {/* ── Floating food icons background ── */}
         <div className="drawer-food-icons" aria-hidden="true">
           {DRAWER_ICONS.map((icon, i) => (
-            <span key={i} className="drawer-food-icon">{icon}</span>
+            <span key={i} className="drawer-food-icon">
+              {icon}
+            </span>
           ))}
         </div>
 
-        {/* ── Header ── */}
         <div className="cart-header">
           <h2 className="cart-title">
             <ShoppingBag className="cart-title-icon" />
             Your Cart
             {cart.items?.length > 0 && (
-              <span className="cart-item-count">({cart.items.length} items)</span>
+              <span className="cart-item-count">
+                ({cart.items.length} items)
+              </span>
             )}
           </h2>
           <button onClick={onClose} className="cart-close-btn">
@@ -86,16 +104,16 @@ const Cart = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* ── Items ── */}
         <div className="cart-items-container">
           {!user ? (
             <div className="cart-login-state">
-              <p className="cart-login-message">Please login to view your cart</p>
+              <p className="cart-login-message">
+                Please login to view your cart
+              </p>
               <Link to="/login" onClick={onClose} className="cart-login-link">
                 Login
               </Link>
             </div>
-
           ) : cart.items?.length === 0 ? (
             <div className="cart-empty-state">
               <div className="cart-empty-emoji">🛒</div>
@@ -104,7 +122,6 @@ const Cart = ({ isOpen, onClose }) => {
                 Continue Shopping →
               </Link>
             </div>
-
           ) : (
             <div className="cart-items-list">
               {cart.items.map((item) => (
@@ -118,6 +135,7 @@ const Cart = ({ isOpen, onClose }) => {
                         <p className="cart-item-variant">
                           {item.size} • {item.crust} crust
                         </p>
+                        {getToppingsDisplay(item)}
                       </div>
                       <button
                         onClick={() => handleRemoveItem(item._id)}
@@ -131,7 +149,9 @@ const Cart = ({ isOpen, onClose }) => {
                     <div className="cart-item-footer">
                       <div className="cart-quantity-controls">
                         <button
-                          onClick={() => handleQuantityChange(item._id, item.quantity, -1)}
+                          onClick={() =>
+                            handleQuantityChange(item._id, item.quantity, -1)
+                          }
                           disabled={updating}
                           className="cart-qty-btn"
                         >
@@ -139,14 +159,18 @@ const Cart = ({ isOpen, onClose }) => {
                         </button>
                         <span className="cart-qty-value">{item.quantity}</span>
                         <button
-                          onClick={() => handleQuantityChange(item._id, item.quantity, 1)}
+                          onClick={() =>
+                            handleQuantityChange(item._id, item.quantity, 1)
+                          }
                           disabled={updating}
                           className="cart-qty-btn"
                         >
                           <Plus className="cart-qty-icon" />
                         </button>
                       </div>
-                      <span className="cart-item-price">₹{item.totalPrice}</span>
+                      <span className="cart-item-price">
+                        ₹{item.totalPrice}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -155,7 +179,6 @@ const Cart = ({ isOpen, onClose }) => {
           )}
         </div>
 
-        {/* ── Footer ── */}
         {user && cart.items?.length > 0 && (
           <div className="cart-footer">
             <div className="cart-footer-row">
@@ -173,7 +196,6 @@ const Cart = ({ isOpen, onClose }) => {
             </button>
           </div>
         )}
-
       </div>
     </div>
   );
