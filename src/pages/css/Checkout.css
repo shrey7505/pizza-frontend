@@ -1239,3 +1239,128 @@
     right: -40px;
   }
 }
+/* ============================================ */
+/* Address Autocomplete Styles
+/* ============================================ */
+
+.ck-suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  margin-top: 4px;
+}
+
+.ck-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--input-border);
+}
+
+.ck-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.ck-suggestion-item:hover {
+  background: rgba(230, 57, 70, 0.08);
+}
+
+.ck-suggestion-icon {
+  color: var(--deep-red);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ck-suggestion-text {
+  flex: 1;
+}
+
+.ck-suggestion-main {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.ck-suggestion-pincode {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.ck-suggestion-loading {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  z-index: 1;
+}
+
+.ck-field-hint {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Dark mode support for suggestions */
+[data-theme="dark"] .ck-suggestions-dropdown {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+}
+
+[data-theme="dark"] .ck-suggestion-item {
+  border-bottom-color: var(--input-border);
+}
+
+[data-theme="dark"] .ck-suggestion-item:hover {
+  background: rgba(230, 57, 70, 0.15);
+}
+
+[data-theme="dark"] .ck-suggestion-main {
+  color: var(--text-white);
+}
+
+[data-theme="dark"] .ck-suggestion-loading {
+  background: var(--input-bg);
+  color: var(--text-secondary);
+}
+
+/* Responsive styles for suggestions */
+@media (max-width: 768px) {
+  .ck-suggestion-item {
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .ck-suggestion-main {
+    font-size: 0.8rem;
+  }
+  
+  .ck-suggestion-pincode {
+    font-size: 0.65rem;
+  }
+  
+  .ck-suggestion-loading {
+    right: 10px;
+    padding: 2px 6px;
+  }
+}

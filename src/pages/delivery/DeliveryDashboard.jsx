@@ -41,6 +41,7 @@ import {
   Dashboard,
 } from "@mui/icons-material";
 import { useAuth } from "../../context/AuthContext";
+import { useSocket } from "../../context/SocketContext"; // ADD THIS
 import API_URL from "../../config/api";
 import "./css/DeliveryDashboard.css";
 
@@ -51,6 +52,8 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 const DeliveryDashboard = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { socket, isConnected: socketConnected } = useSocket(); // ADD THIS
+
   const [activeTab, setActiveTab] = useState(0);
   const [availableOrders, setAvailableOrders] = useState([]);
   const [myOrders, setMyOrders] = useState([]);
@@ -214,30 +217,88 @@ const DeliveryDashboard = () => {
     return () => clearInterval(interval);
   }, [authChecked]);
 
+  // ========== ENHANCED LOCATION TRACKING WITH SOCKET.IO ==========
   useEffect(() => {
-    if (!authChecked) return;
-    if (navigator.geolocation) {
-      const watchId = navigator.geolocation.watchPosition(
+    if (!authChecked || !user || !socket) return;
+
+    // Join socket room when online
+    if (isOnline && socketConnected) {
+      socket.emit("delivery-join", {
+        deliveryBoyId: user._id,
+        name: user.name,
+      });
+      console.log("🛵 Delivery boy joined socket room");
+    }
+
+    // Location tracking
+    let watchId;
+
+    if (navigator.geolocation && isOnline) {
+      watchId = navigator.geolocation.watchPosition(
         async (position) => {
-          const { latitude, longitude } = position.coords;
+          const { latitude, longitude, speed, heading } = position.coords;
           setLocation({ lat: latitude, lng: longitude });
+
           const freshToken = getAuthToken();
           if (!freshToken) return;
+
+          // Update to database
           await fetch(`${API_URL}/delivery/update-location`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${freshToken}`,
             },
-            body: JSON.stringify({ lat: latitude, lng: longitude }),
+            body: JSON.stringify({
+              lat: latitude,
+              lng: longitude,
+              speed: speed || null,
+              heading: heading || null,
+            }),
           });
+
+          // Send real-time update via Socket.IO
+          if (socketConnected && socket) {
+            // Find active order
+            const activeOrder = myOrders.find((o) =>
+              ["assigned", "picked_up", "out_for_delivery"].includes(
+                o.orderStatus,
+              ),
+            );
+
+            if (activeOrder) {
+              socket.emit("send-location", {
+                deliveryBoyId: user._id,
+                orderId: activeOrder.orderId,
+                lat: latitude,
+                lng: longitude,
+                status: activeOrder.orderStatus,
+              });
+              console.log(`📍 Location sent for order ${activeOrder.orderId}`);
+            }
+          }
         },
-        (error) => console.error("Location error:", error),
-        { enableHighAccuracy: true, interval: 5000 },
+        (error) => {
+          console.error("Location error:", error);
+          if (error.code === 1) {
+            console.log("Location permission denied");
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 0,
+          timeout: 5000,
+        },
       );
-      return () => navigator.geolocation.clearWatch(watchId);
     }
-  }, [authChecked]);
+
+    return () => {
+      if (watchId) navigator.geolocation.clearWatch(watchId);
+      if (socket && socketConnected) {
+        socket.emit("delivery-offline", user._id);
+      }
+    };
+  }, [authChecked, user, isOnline, myOrders, socket, socketConnected]);
 
   const handleStatusToggle = () => {
     setPendingStatus(!isOnline);

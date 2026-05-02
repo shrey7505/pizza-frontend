@@ -7,6 +7,7 @@ import {
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
+import { SocketProvider } from "./context/SocketContext"; // ADD THIS
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Menu from "./pages/Menu";
@@ -23,6 +24,7 @@ import ProductDetails from "./pages/ProductDetails";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import SeoManager from "./components/SeoManager";
+import LiveTracking from "./pages/LiveTracking"; // ADD THIS
 
 // Delivery Imports
 import DeliveryLogin from "./pages/delivery/DeliveryLogin";
@@ -78,65 +80,73 @@ function App() {
     <Router>
       <AuthProvider>
         <CartProvider>
-          <div className="min-h-screen bg-gray-50">
-            <SeoManager />
-            {/* Navbar hidden on /admin/* and /delivery/* */}
-            <ConditionalNavbar />
+          <SocketProvider>
+            {" "}
+            {/* ADD THIS WRAPPER */}
+            <div className="min-h-screen bg-gray-50">
+              <SeoManager />
+              {/* Navbar hidden on /admin/* and /delivery/* */}
+              <ConditionalNavbar />
 
-            {/* PageWrapper adds top padding only on public pages */}
-            <PageWrapper>
-              <Routes>
-                {/* Public Routes */}
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/menu" element={<Menu />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signup />} />
-                <Route path="/forgot-password" element={<ForgotPassword />} />
-                <Route
-                  path="/reset-password/:token"
-                  element={<ResetPassword />}
-                />
-                <Route path="/product/:id" element={<ProductDetails />} />
-                <Route path="/orders" element={<OrderHistory />} />
-                <Route path="/track-order" element={<OrderTracking />} />
-                <Route path="/order-delivered" element={<OrderDelivered />} />
-
-                {/* Delivery Routes */}
-                <Route path="/delivery/login" element={<DeliveryLogin />} />
-                <Route
-                  path="/delivery/dashboard"
-                  element={<DeliveryDashboard />}
-                />
-
-                {/* Admin Login (standalone) */}
-                <Route path="/admin/login" element={<AdminLogin />} />
-
-                {/* Admin Panel (with sidebar layout) */}
-                <Route path="/admin" element={<AdminLayout />}>
-                  <Route index element={<AdminDashboard />} />
-                  <Route path="dashboard" element={<AdminDashboard />} />
-                  <Route path="orders" element={<AdminOrders />} />
-                  <Route path="products" element={<AdminProducts />} />
-                  <Route path="categories" element={<AdminCategories />} />
-                  <Route path="users" element={<AdminUsers />} />
-                  <Route path="reviews" element={<AdminReviews />} />
-                  <Route path="promo-codes" element={<AdminPromoCodes />} />
+              {/* PageWrapper adds top padding only on public pages */}
+              <PageWrapper>
+                <Routes>
+                  {/* Public Routes */}
+                  <Route path="/" element={<Home />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/menu" element={<Menu />} />
+                  <Route path="/cart" element={<CartPage />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
                   <Route
-                    path="delivery-charge"
-                    element={<AdminDeliveryCharge />}
+                    path="/reset-password/:token"
+                    element={<ResetPassword />}
                   />
-                  <Route path="settings" element={<AdminSettings />} />
-                </Route>
+                  <Route path="/product/:id" element={<ProductDetails />} />
+                  <Route path="/orders" element={<OrderHistory />} />
+                  <Route path="/track-order" element={<OrderTracking />} />
+                  <Route path="/order-delivered" element={<OrderDelivered />} />
 
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </PageWrapper>
+                  {/* ADD THIS - Live Tracking Route */}
+                  <Route path="/track/:orderId" element={<LiveTracking />} />
 
-            <Toaster position="top-right" />
-          </div>
+                  {/* Delivery Routes */}
+                  <Route path="/delivery/login" element={<DeliveryLogin />} />
+                  <Route
+                    path="/delivery/dashboard"
+                    element={<DeliveryDashboard />}
+                  />
+
+                  {/* Admin Login (standalone) */}
+                  <Route path="/admin/login" element={<AdminLogin />} />
+
+                  {/* Admin Panel (with sidebar layout) */}
+                  <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<AdminDashboard />} />
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="orders" element={<AdminOrders />} />
+                    <Route path="products" element={<AdminProducts />} />
+                    <Route path="categories" element={<AdminCategories />} />
+                    <Route path="users" element={<AdminUsers />} />
+                    <Route path="reviews" element={<AdminReviews />} />
+                    <Route path="promo-codes" element={<AdminPromoCodes />} />
+                    <Route
+                      path="delivery-charge"
+                      element={<AdminDeliveryCharge />}
+                    />
+                    <Route path="settings" element={<AdminSettings />} />
+                  </Route>
+
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </PageWrapper>
+
+              <Toaster position="top-right" />
+            </div>
+          </SocketProvider>{" "}
+          {/* CLOSE SOCKET PROVIDER */}
         </CartProvider>
       </AuthProvider>
     </Router>

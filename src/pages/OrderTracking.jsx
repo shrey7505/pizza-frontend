@@ -203,6 +203,13 @@ const OrderTracking = () => {
   const canCancelOrder = (status) =>
     ["pending", "confirmed", "preparing"].includes(status);
 
+  // ✅ FIXED: Navigate to live tracking page with proper route
+  const handleLiveTracking = () => {
+    if (orderId) {
+      navigate(`/track/${orderId}`);
+    }
+  };
+
   const shouldShowLiveTracking = () =>
     !isPickupOrder() &&
     orderStatus &&
@@ -681,7 +688,7 @@ const OrderTracking = () => {
               </div>
             </div>
 
-            {/* ── Live Tracking ── */}
+            {/* ── Live Tracking Section (UPDATED with navigation button) ── */}
             {shouldShowLiveTracking() && (
               <div className="order-live-tracking">
                 <h3>
@@ -705,20 +712,16 @@ const OrderTracking = () => {
                         Rating: ⭐ {orderStatus.assignedDeliveryBoy.rating} / 5
                       </p>
                     </div>
-                    {orderStatus.deliveryBoyLocation &&
-                      orderStatus.deliveryBoyLocation.lat !== 0 && (
-                        <button
-                          className="track-location-btn"
-                          onClick={() =>
-                            window.open(
-                              `https://www.google.com/maps?q=${orderStatus.deliveryBoyLocation.lat},${orderStatus.deliveryBoyLocation.lng}`,
-                              "_blank",
-                            )
-                          }
-                        >
-                          <LocationOn /> Track Live Location
-                        </button>
-                      )}
+                    <div className="live-tracking-buttons">
+                      {/* UPDATED: This button opens the immersive map tracking */}
+                      <button
+                        className="track-location-btn live-map-btn"
+                        onClick={handleLiveTracking}
+                      >
+                        <LocationOn /> Live Map View
+                      </button>
+                      
+                    </div>
                   </div>
                 )}
               </div>

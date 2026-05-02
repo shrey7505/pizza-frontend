@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
@@ -31,39 +31,148 @@ import API_URL from "../config/api";
 import "./css/Checkout.css";
 
 const FOOD_ICONS = [
-  "🍕",
-  "🥤",
-  "🍔",
-  "🍟",
-  "🍩",
-  "🌮",
-  "🧁",
-  "🍦",
-  "🥪",
-  "🍿",
-  "🍫",
-  "🧆",
-  "🥗",
-  "🍜",
-  "🥘",
-  "🍝",
-  "🍛",
-  "🍣",
-  "🥟",
-  "🍱",
-  "🍚",
-  "🍢",
-  "🍡",
-  "🍧",
-  "🌯",
-  "🫔",
-  "🥙",
-  "🧇",
-  "🥞",
-  "🫕",
+  "🍕", "🥤", "🍔", "🍟", "🍩", "🌮", "🧁", "🍦", "🥪", "🍿",
+  "🍫", "🧆", "🥗", "🍜", "🥘", "🍝", "🍛", "🍣", "🥟", "🍱",
+  "🍚", "🍢", "🍡", "🍧", "🌯", "🫔", "🥙", "🧇", "🥞", "🫕",
 ];
 
 const STEPS = ["Delivery", "Review", "Payment"];
+
+// Address Autocomplete Component
+const AddressAutocomplete = ({ value, onChange, onSelect, placeholder, error }) => {
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState(null);
+  const inputRef = useRef(null);
+  const suggestionsRef = useRef(null);
+
+  const debounce = (func, delay) => {
+    let timeoutId;
+    return (...args) => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => func(...args), delay);
+    };
+  };
+
+  const fetchSuggestions = async (query) => {
+    if (!query || query.length < 3) {
+      setSuggestions([]);
+      setShowSuggestions(false);
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+          query
+        )}&limit=5&addressdetails=1&countrycodes=in`
+      );
+      const data = await response.json();
+      
+      if (data && data.length > 0) {
+        const formattedSuggestions = data.map((item) => ({
+          displayName: item.display_name,
+          lat: parseFloat(item.lat),
+          lon: parseFloat(item.lon),
+          address: {
+            road: item.address?.road || "",
+            city: item.address?.city || item.address?.town || item.address?.village || "",
+            state: item.address?.state || "",
+            pincode: item.address?.postcode || "",
+            country: item.address?.country || "",
+          },
+        }));
+        setSuggestions(formattedSuggestions);
+        setShowSuggestions(true);
+      } else {
+        setSuggestions([]);
+        setShowSuggestions(false);
+      }
+    } catch (error) {
+      console.error("Error fetching address suggestions:", error);
+      setSuggestions([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const debouncedFetch = useCallback(debounce(fetchSuggestions, 500), []);
+
+  const handleInputChange = (e) => {
+    const newValue = e.target.value;
+    onChange({ target: { value: newValue } });
+    debouncedFetch(newValue);
+  };
+
+  const handleSelectSuggestion = (suggestion) => {
+    setSelectedAddress(suggestion);
+    onChange({ target: { value: suggestion.displayName } });
+    setShowSuggestions(false);
+    if (onSelect) {
+      onSelect(suggestion);
+    }
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        suggestionsRef.current &&
+        !suggestionsRef.current.contains(event.target) &&
+        inputRef.current &&
+        !inputRef.current.contains(event.target)
+      ) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div style={{ position: "relative", width: "100%" }}>
+      <input
+        ref={inputRef}
+        className={`ck-input ${error ? "error" : ""}`}
+        value={value}
+        onChange={handleInputChange}
+        onFocus={() => value && value.length > 2 && setShowSuggestions(suggestions.length > 0)}
+        placeholder={placeholder}
+        autoComplete="off"
+      />
+      {isLoading && (
+        <div className="ck-suggestion-loading">
+          <CircularProgress size={16} />
+          <span>Searching...</span>
+        </div>
+      )}
+      {showSuggestions && suggestions.length > 0 && (
+        <div ref={suggestionsRef} className="ck-suggestions-dropdown">
+          {suggestions.map((suggestion, index) => (
+            <div
+              key={index}
+              className="ck-suggestion-item"
+              onClick={() => handleSelectSuggestion(suggestion)}
+            >
+              <LocationOn className="ck-suggestion-icon" />
+              <div className="ck-suggestion-text">
+                <div className="ck-suggestion-main">
+                  {suggestion.displayName.length > 60
+                    ? suggestion.displayName.substring(0, 60) + "..."
+                    : suggestion.displayName}
+                </div>
+                {suggestion.address.pincode && (
+                  <div className="ck-suggestion-pincode">📍 PIN: {suggestion.address.pincode}</div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -398,6 +507,17 @@ const Checkout = () => {
     setErrors({});
   };
 
+  // Handle address selection from autocomplete
+  const handleAddressSelect = (suggestion) => {
+    if (suggestion.address.city) {
+      setDeliveryDetails(prev => ({
+        ...prev,
+        city: suggestion.address.city,
+        pincode: suggestion.address.pincode || prev.pincode,
+      }));
+    }
+  };
+
   const getAddressIcon = (type) => {
     if (type === "home") return <HomeIcon className="ck-addr-icon" />;
     if (type === "work") return <WorkIcon className="ck-addr-icon" />;
@@ -434,25 +554,19 @@ const Checkout = () => {
     if (activeStep > 0) setActiveStep((s) => s - 1);
   };
 
-  // ✅ FIXED: prepareOrderData now includes taxAmount and correct total
-  // ✅ COMPLETE FIXED VERSION - Replace your existing prepareOrderData
   const prepareOrderData = () => {
     const finalTotal =
       totalAmount + taxAmount + deliveryCharge - discountAmount;
 
-    // Process each cart item with full customization details
     const processedItems = cart.items.map((item) => {
-      // Get toppings from cart item
       const cartToppings = item.selectedToppings || [];
 
-      // Format toppings for order
       const formattedToppings = cartToppings.map((topping) => ({
         toppingId: topping.toppingId || topping._id,
         name: topping.name,
         price: topping.price,
       }));
 
-      // Determine if item has customizations
       const hasSize =
         item.size && item.size !== "none" && item.size !== "regular";
       const hasCrust = item.crust && item.crust !== "none";
@@ -463,17 +577,13 @@ const Checkout = () => {
         name: item.name,
         basePrice: item.price,
         quantity: item.quantity,
-
-        // Size information
         hasSizes: hasSize,
         selectedSize: hasSize
           ? {
               name: item.size,
-              price: item.price, // Price already includes size
+              price: item.price,
             }
           : null,
-
-        // Crust information
         hasCrusts: hasCrust,
         selectedCrust: hasCrust
           ? {
@@ -481,27 +591,14 @@ const Checkout = () => {
               price: 0,
             }
           : null,
-
-        // Toppings information
         hasToppings: hasToppings,
         selectedToppings: formattedToppings,
-
-        // Total price for this item
         totalPrice: item.totalPrice,
-
-        // Legacy fields for backward compatibility
         price: item.price,
         size: item.size || null,
         crust: item.crust || null,
       };
     });
-
-    // Log the data being sent
-    console.log("=== PREPARING ORDER DATA ===");
-    console.log(
-      "Processed Items with Toppings:",
-      JSON.stringify(processedItems, null, 2),
-    );
 
     return {
       items: processedItems,
@@ -518,8 +615,7 @@ const Checkout = () => {
         address: deliveryOption === "delivery" ? deliveryDetails.address : null,
         city: deliveryOption === "delivery" ? deliveryDetails.city : null,
         pincode: deliveryOption === "delivery" ? deliveryDetails.pincode : null,
-        landmark:
-          deliveryOption === "delivery" ? deliveryDetails.landmark : null,
+        landmark: deliveryOption === "delivery" ? deliveryDetails.landmark : null,
         lat: deliveryDetails.lat || null,
         lng: deliveryDetails.lng || null,
         deliveryOption,
@@ -537,13 +633,6 @@ const Checkout = () => {
     try {
       await saveAddressToDatabase();
       const orderData = prepareOrderData();
-
-      console.log("=== COD Order Data ===");
-      console.log("Subtotal:", orderData.subtotal);
-      console.log("Tax Amount:", orderData.taxAmount);
-      console.log("Delivery Fee:", orderData.deliveryFee);
-      console.log("Discount:", orderData.discountAmount);
-      console.log("Total Amount:", orderData.totalAmount);
 
       const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
@@ -582,13 +671,6 @@ const Checkout = () => {
       const now = new Date();
       const pad = (n) => String(n).padStart(2, "0");
       const orderId = `ORD${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-
-      console.log("=== Razorpay Order Data ===");
-      console.log("Subtotal:", orderData.subtotal);
-      console.log("Tax Amount:", orderData.taxAmount);
-      console.log("Delivery Fee:", orderData.deliveryFee);
-      console.log("Discount:", orderData.discountAmount);
-      console.log("Total Amount:", orderData.totalAmount);
 
       setRazorpayOrderData({
         ...orderData,
@@ -941,10 +1023,10 @@ const Checkout = () => {
                         )}
                       </div>
 
+                      {/* Address field with autocomplete */}
                       <div className="ck-field">
                         <label className="ck-label">Address *</label>
-                        <textarea
-                          className={`ck-textarea ${errors.address ? "error" : ""}`}
+                        <AddressAutocomplete
                           value={deliveryDetails.address}
                           onChange={(e) => {
                             setDeliveryDetails({
@@ -953,14 +1035,16 @@ const Checkout = () => {
                             });
                             setSelectedAddressId(null);
                           }}
-                          placeholder="House No, Street, Area"
-                          rows={2}
+                          onSelect={handleAddressSelect}
+                          placeholder="House No, Street, Area (Start typing for suggestions)"
+                          error={errors.address}
                         />
                         {errors.address && (
-                          <span className="ck-field-error">
-                            {errors.address}
-                          </span>
+                          <span className="ck-field-error">{errors.address}</span>
                         )}
+                        <small className="ck-field-hint">
+                          💡 Start typing your address for suggestions (e.g., "Mumbai Central", "Andheri East")
+                        </small>
                       </div>
 
                       <div className="ck-form-row">
